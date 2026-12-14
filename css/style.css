@@ -2,7 +2,7 @@
    CBES Maiorga – Landing Page Stylesheet
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap');
 
 /* Reset & Base */
 *, *::before, *::after {
@@ -12,27 +12,26 @@
 }
 
 :root {
-    /* Colors */
-    --primary: #1a3a52;
-    --primary-light: #2d5a7b;
-    --primary-dark: #0f2437;
-    --secondary: #e8743b;
-    --secondary-light: #f39660;
+    /* Colors - Paleta da proposta visual */
+    --primary: #04569F;
+    --primary-dark: #034178;
+    --primary-light: #E7EDF3;
+    --secondary: #F9D802;
     --success: #4CAF50;
     --warning: #FF9800;
     --danger: #f44336;
-    --light: #f8f9fa;
-    --lighter: #f0f2f5;
-    --dark: #2c3e50;
+    --light: #F4F6F8;
+    --lighter: #F4F6F8;
+    --dark: #263746;
     --darker: #1a1a1a;
     --white: #ffffff;
-    --border: #e0e0e0;
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --border: #E7EDF3;
+    --shadow: 0 2px 12px rgba(38, 55, 70, 0.08);
+    --shadow-lg: 0 6px 20px rgba(38, 55, 70, 0.12);
 
     /* Typography */
-    --font-family-headings: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-family-body: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-family-headings: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-family-body: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-size-base: 1rem;
     --font-size-sm: 0.875rem;
     --font-size-lg: 1.125rem;
@@ -108,14 +107,32 @@ a:hover {
     margin-bottom: var(--spacing-3xl);
 }
 
+.section__header .eyebrow {
+    display: inline-block;
+}
+
 .eyebrow {
-    display: block;
+    display: inline-block;
     font-size: var(--font-size-sm);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--secondary);
+    letter-spacing: 0.08em;
+    color: var(--primary);
     margin-bottom: var(--spacing-sm);
+    padding-left: 28px;
+    position: relative;
+}
+
+.eyebrow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 18px;
+    height: 3px;
+    background: var(--secondary);
+    border-radius: 2px;
+    transform: translateY(-50%);
 }
 
 .subtitle {
@@ -136,12 +153,12 @@ a:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: var(--spacing-md) var(--spacing-xl);
+    padding: 13px 26px;
     font-family: var(--font-family-headings);
     font-size: var(--font-size-base);
-    font-weight: 600;
-    border: none;
-    border-radius: 4px;
+    font-weight: 700;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
     cursor: pointer;
     transition: var(--transition);
     text-decoration: none;
@@ -151,22 +168,24 @@ a:hover {
 .btn--primary {
     background: var(--primary);
     color: var(--white);
+    border-color: var(--primary);
 }
 
 .btn--primary:hover {
-    background: var(--primary-light);
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
     box-shadow: var(--shadow-lg);
 }
 
 .btn--secondary {
     background: transparent;
     color: var(--primary);
-    border: 2px solid var(--primary);
+    border-color: var(--primary);
 }
 
 .btn--secondary:hover {
-    background: var(--primary);
-    color: var(--white);
+    background: var(--primary-light);
+    border-color: var(--primary);
 }
 
 .btn--small {
@@ -185,7 +204,7 @@ a:hover {
     background: var(--white);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow);
-    height: var(--header-height);
+    height: 76px;
     display: flex;
     align-items: center;
 }
@@ -200,16 +219,27 @@ a:hover {
 .logo {
     display: flex;
     align-items: center;
-    gap: var(--spacing-md);
-    font-weight: 700;
-    font-size: var(--font-size-lg);
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1rem;
     color: var(--primary);
     min-width: 200px;
+    text-decoration: none;
+    line-height: 1.1;
 }
 
 .logo img {
-    height: 40px;
-    width: auto;
+    height: 56px;
+    width: 56px;
+    display: block;
+}
+
+.logo small {
+    display: block;
+    font-weight: 600;
+    font-size: 0.68rem;
+    color: var(--dark);
+    letter-spacing: 0.04em;
 }
 
 /* Navigation */
@@ -226,15 +256,19 @@ a:hover {
 
 .nav__link {
     color: var(--dark);
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 0.95rem;
     position: relative;
     transition: var(--transition-fast);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
 }
 
 .nav__link::after {
     content: '';
     position: absolute;
-    bottom: -4px;
+    bottom: -2px;
     left: 0;
     width: 0;
     height: 2px;
@@ -243,7 +277,8 @@ a:hover {
 }
 
 .nav__link:hover {
-    color: var(--secondary);
+    color: var(--dark);
+    border-bottom-color: var(--secondary);
 }
 
 .nav__link:hover::after {
@@ -311,24 +346,24 @@ a:hover {
 
 .hero {
     padding: var(--spacing-3xl) 0;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-    color: var(--white);
-    min-height: 600px;
+    background: var(--white);
+    min-height: 500px;
     display: flex;
     align-items: center;
 }
 
 .hero__content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.1fr;
     gap: var(--spacing-3xl);
     align-items: center;
 }
 
 .hero__text h1 {
-    color: var(--white);
+    color: var(--dark);
     margin: var(--spacing-lg) 0;
-    font-size: 3rem;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
 }
 
 .hero__text h1 span {
@@ -336,15 +371,16 @@ a:hover {
 }
 
 .lead {
-    font-size: var(--font-size-lg);
+    font-size: 1.15rem;
     margin-bottom: var(--spacing-xl);
     opacity: 0.95;
-    line-height: 1.8;
+    line-height: 1.65;
+    max-width: 34em;
 }
 
 .hero__actions {
     display: flex;
-    gap: var(--spacing-md);
+    gap: 14px;
     flex-wrap: wrap;
 }
 
@@ -352,11 +388,15 @@ a:hover {
     position: relative;
     height: 400px;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary-light), #cfdbe7);
+    border-radius: 10px;
     overflow: hidden;
+    padding: 14px;
+    color: #5b6e80;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 .hero__badge {
@@ -417,15 +457,16 @@ a:hover {
 
 .about__content {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: var(--spacing-3xl);
     align-items: start;
 }
 
 .about__text h3 {
     color: var(--primary);
-    margin-top: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
     margin-bottom: var(--spacing-md);
+    font-weight: 800;
 }
 
 .about__text p {
@@ -532,28 +573,30 @@ a:hover {
 
 .service-card {
     background: var(--white);
-    padding: var(--spacing-2xl);
-    border-radius: 8px;
+    border-radius: 10px;
     box-shadow: var(--shadow);
-    transition: var(--transition);
-    text-align: center;
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    overflow: hidden;
 }
 
 .service-card:hover {
+    transform: translateY(-3px);
     box-shadow: var(--shadow-lg);
-    transform: translateY(-8px);
 }
 
 .service-card__icon {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
     color: var(--white);
-    border-radius: 50%;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto var(--spacing-lg);
+    margin: 0 0 var(--spacing-lg);
     font-size: 1.5rem;
 }
 
