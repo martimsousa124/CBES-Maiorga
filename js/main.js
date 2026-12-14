@@ -1,217 +1,296 @@
 /* ============================================================
-   JM Villas Nazaré — Main JS
+   CBES Maiorga – Main JavaScript
    ============================================================ */
 
-(function () {
-  'use strict';
+document.addEventListener('DOMContentLoaded', function() {
+    initMobileNav();
+    initDocumentFilter();
+    initContactForm();
+    initSmoothScroll();
+});
 
-  /* ── Language Switcher ──────────────────────────────────── */
-  // Chave nova para ignorar a preferência "en" guardada antes de PT ser a predefinição
-  const LANG_KEY = 'cma_lang';
-  const CONTACT_EMAIL = 'martimmsousa@gmail.com';
-  let currentLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'pt';
+/* ============================================================
+   MOBILE NAVIGATION
+   ============================================================ */
 
-  function setLang(lang) {
-    currentLang = lang;
-    localStorage.setItem(LANG_KEY, lang);
-    document.body.classList.toggle('is-pt', lang === 'pt');
-    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.langBtn === lang);
-    });
-    document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
-  }
+function initMobileNav() {
+    const navToggle = document.querySelector('.nav__toggle');
+    const navMenu = document.querySelector('.nav__menu');
+    const navLinks = document.querySelectorAll('.nav__link');
 
-  function initLang() {
-    setLang(currentLang);
-    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-      btn.addEventListener('click', () => setLang(btn.dataset.langBtn));
-    });
-  }
+    if (!navToggle || !navMenu) return;
 
-  // O script está no fim do body, por isso o DOM já existe e evita-se o flash em inglês
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLang);
-  } else {
-    initLang();
-  }
-
-  /* ── Sticky Header ──────────────────────────────────────── */
-  const header = document.getElementById('header');
-
-  // On inner pages the header starts as 'scrolled' — never switch to hero-mode
-  const IS_INNER_PAGE = header && !header.classList.contains('hero-mode');
-
-  function onScroll() {
-    if (!header) return;
-    if (!IS_INNER_PAGE) {
-      const scrolled = window.scrollY > 60;
-      header.classList.toggle('scrolled', scrolled);
-      header.classList.toggle('hero-mode', !scrolled);
-    }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  document.addEventListener('DOMContentLoaded', onScroll);
-
-  /* ── Mobile Menu ────────────────────────────────────────── */
-  document.addEventListener('DOMContentLoaded', () => {
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (!hamburger || !mobileMenu) return;
-
-    hamburger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('open', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+    // Toggle menu
+    navToggle.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !isExpanded);
+        this.classList.toggle('active');
+        navMenu.classList.toggle('active');
     });
 
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+    // Close menu when clicking a link
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+        });
     });
-  });
 
-  /* ── Scroll Reveal ──────────────────────────────────────── */
-  document.addEventListener('DOMContentLoaded', () => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.nav') && navMenu.classList.contains('active')) {
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.classList.remove('active');
+            navMenu.classList.remove('active');
         }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  });
-
-  /* ── Hero BG pan ────────────────────────────────────────── */
-  document.addEventListener('DOMContentLoaded', () => {
-    const heroBg = document.querySelector('.hero-bg');
-    if (heroBg) setTimeout(() => heroBg.classList.add('loaded'), 100);
-  });
-
-  /* ── FAQ Accordion ──────────────────────────────────────── */
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.faq-question').forEach(q => {
-      q.addEventListener('click', () => {
-        const item = q.closest('.faq-item');
-        const isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-        if (!isOpen) item.classList.add('open');
-      });
     });
-  });
+}
 
-  /* ── Active nav link ────────────────────────────────────── */
-  document.addEventListener('DOMContentLoaded', () => {
-    const path = window.location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('.nav a, .mobile-menu a').forEach(a => {
-      const href = a.getAttribute('href');
-      if (href === path || (path === '' && href === 'index.html')) {
-        a.classList.add('active');
-      }
+/* ============================================================
+   DOCUMENT FILTER
+   ============================================================ */
+
+function initDocumentFilter() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const docItems = document.querySelectorAll('.doc-item');
+
+    if (filterBtns.length === 0) return;
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const filter = this.getAttribute('data-filter');
+
+            // Update active button
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            // Filter documents
+            docItems.forEach(item => {
+                const category = item.getAttribute('data-category');
+                if (filter === 'all' || category === filter) {
+                    item.style.display = 'flex';
+                    // Trigger animation
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
     });
-  });
+}
 
-  /* ── Contact form submit (demo) ─────────────────────────── */
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('contactForm');
-    if (!form) return;
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const v = name => (form.elements[name] ? form.elements[name].value.trim() : '');
-      const body = [
-        `Nome: ${v('nome')}`,
-        `Email: ${v('email')}`,
-        `Entrada: ${v('in') || '-'}`,
-        `Saída: ${v('out') || '-'}`,
-        `Quarto: ${v('suite') || '-'}`,
-        `Pessoas: ${v('pax') || '-'}`,
-        '',
-        v('msg')
-      ].join('\n');
-      const subject = `Pedido de reserva — ${v('nome')}`;
-      window.location.href =
-        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
 
-      let note = form.querySelector('.form-note');
-      if (!note) {
-        note = document.createElement('p');
-        note.className = 'form-note';
-        note.style.cssText = 'margin-top:1rem;font-size:.85rem;color:var(--text-light);';
-        form.appendChild(note);
-      }
-      note.textContent = currentLang === 'pt'
-        ? 'A abrir a sua aplicação de email com o pedido preparado. Basta carregar em enviar.'
-        : 'Opening your email app with the request ready. Just press send.';
-    });
-  });
+function initContactForm() {
+    const contactForm = document.getElementById('contactForm');
 
-  /* ── Smooth anchor scroll ───────────────────────────────── */
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          const top = target.getBoundingClientRect().top + window.scrollY - 90;
-          window.scrollTo({ top, behavior: 'smooth' });
+    if (!contactForm) return;
+
+    contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // Get form data
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData);
+
+        // Basic validation
+        if (!data.name || !data.email || !data.subject || !data.message) {
+            showNotification('Por favor, preencha todos os campos obrigatórios.', 'error');
+            return;
         }
-      });
+
+        // Email validation
+        if (!isValidEmail(data.email)) {
+            showNotification('Por favor, insira um email válido.', 'error');
+            return;
+        }
+
+        // Show success message
+        showNotification('Mensagem enviada com sucesso! Entraremos em contacto em breve.', 'success');
+
+        // Reset form
+        this.reset();
+
+        // Here you would typically send the data to a server
+        // Example:
+        // fetch('/api/contact', {
+        //     method: 'POST',
+        //     headers: {
+        //         'Content-Type': 'application/json',
+        //     },
+        //     body: JSON.stringify(data)
+        // })
+        // .then(response => response.json())
+        // .then(data => console.log('Success:', data))
+        // .catch((error) => console.error('Error:', error));
+    });
+}
+
+/* ============================================================
+   SMOOTH SCROLL
+   ============================================================ */
+
+function initSmoothScroll() {
+    // Smooth scroll is handled by CSS (scroll-behavior: smooth)
+    // This function is for any additional scroll-related functionality
+
+    // Add scroll-to-top button functionality if needed
+    const scrollTopBtn = document.createElement('button');
+    scrollTopBtn.className = 'scroll-top-btn';
+    scrollTopBtn.innerHTML = '↑';
+    scrollTopBtn.style.display = 'none';
+    document.body.appendChild(scrollTopBtn);
+
+    // Show/hide scroll-to-top button
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            scrollTopBtn.style.display = 'block';
+        } else {
+            scrollTopBtn.style.display = 'none';
+        }
     });
 
-    /* ── Auto copyright year ──────────────────────────────── */
-    document.querySelectorAll('.copy-year').forEach(el => {
-      el.textContent = new Date().getFullYear();
+    // Scroll to top
+    scrollTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     });
-  });
+}
 
-})();
+/* ============================================================
+   UTILITY FUNCTIONS
+   ============================================================ */
 
-/* ── Fundo fixo: opacidade com o scroll ──
-   .fx-img (heroes interiores): queda ligeira. --page-o (foto de página): visível no hero e
-   esbatida a partir do gestor de reservas até zero no início das últimas secções (só homepage). */
-(function () {
-  const layers = document.querySelectorAll('[data-fx]');
-  const root = document.documentElement;
-  const hero = document.querySelector('.h-hero, .page-hero');
-  const avail = document.querySelector('.h-avail');
-  const expRef = document.querySelector('.exp-detail-grid') || (document.querySelector('.fx-img[style*="bg-suites"]') && document.querySelector('.page-hero ~ .section')); // Nazaré e Quartos: ponto onde a foto chega a 10%
-  const EXP_MIN = 0.1;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MIN_OPACITY = 0.88; // queda máxima das camadas .fx-img: ~12%
-  let ticking = false;
-  const top = el => el.getBoundingClientRect().top + window.scrollY;
-  function update() {
-    const y = window.scrollY, vh = window.innerHeight;
-    if (!reduced) {
-      const o = (1 - (1 - MIN_OPACITY) * Math.min(y / vh, 1)).toFixed(3);
-      layers.forEach(el => el.style.setProperty('--fx-o', o));
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification notification--${type}`;
+    notification.textContent = message;
+
+    // Add styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            z-index: 10000;
+            animation: slideIn 0.3s ease-out;
+            max-width: 300px;
+        }
+
+        .notification--success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .notification--error {
+            background: #f44336;
+            color: white;
+        }
+
+        .notification--info {
+            background: #2196F3;
+            color: white;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .notification {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+    `;
+
+    // Add style if not already added
+    if (!document.querySelector('style[data-notification]')) {
+        style.setAttribute('data-notification', 'true');
+        document.head.appendChild(style);
     }
-    if (expRef) {
-      // Esbate linearmente com o scroll real: 1 no topo, 0.1 quando a secção das ondas chega ao topo, e fica a 0.1 até ao fim.
-      const stop = Math.max(top(expRef) - (parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 80) - 16, 1);
-      const k = Math.min(Math.max(y / stop, 0), 1);
-      root.style.setProperty('--page-o', (1 - (1 - EXP_MIN) * k * k * (3 - 2 * k)).toFixed(3));
-      ticking = false; return;
+
+    document.body.appendChild(notification);
+
+    // Remove after 4 seconds
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-out';
+        setTimeout(() => {
+            notification.remove();
+        }, 300);
+    }, 4000);
+}
+
+/* ============================================================
+   LAZY LOADING IMAGES
+   ============================================================ */
+
+function initLazyLoading() {
+    if ('IntersectionObserver' in window) {
+        const images = document.querySelectorAll('img[data-src]');
+
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+
+        images.forEach(img => imageObserver.observe(img));
     }
-    // Só a homepage (tem gestor de reservas) esbate a foto; nas restantes páginas fica fixa e visível.
-    if (!avail) { ticking = false; return; }
-    // O meio do gestor de reservas é onde o hero acaba (onda): a foto esbate até aí.
-    const mid = top(avail) + avail.offsetHeight / 2;
-    const start = mid - vh * 0.85;
-    const end = mid - vh * 0.15;
-    const t = Math.min(Math.max((y - start) / Math.max(end - start, 1), 0), 1);
-    root.style.setProperty('--page-o', (1 - t * t * (3 - 2 * t)).toFixed(3));
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-})();
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+// Add focus visible styles
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Tab') {
+        document.body.classList.add('keyboard-nav');
+    }
+});
+
+document.addEventListener('mousedown', function() {
+    document.body.classList.remove('keyboard-nav');
+});
+
+/* ============================================================
+   ANALYTICS PLACEHOLDER
+   ============================================================ */
+
+// Add your analytics tracking code here
+// Example:
+// window.addEventListener('load', function() {
+//     // Track page view
+//     console.log('Page loaded:', window.location.href);
+// });
