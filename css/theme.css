@@ -1,0 +1,777 @@
+/* ==========================================================================
+   HSTO Seafront Rooms — identidade visual (único sítio para alterar cores,
+   tipos de letra, tamanhos e botões)
+
+   Paleta (5 cores): Ivory #F2EBDD · Sage #78947F · Emerald #185844
+                     Forest #102F27 · Antique Gold #B08A4F
+   Verde escuro (identidade, rodapé, fundos): Forest. Verde mais claro (#284139): só botões.
+   Texto recuperado das versões anteriores: #111A19.
+   Tipos de letra:   --font-display (Playfair Display) para títulos e destaques
+                     --font-body (igual a --font-display: Playfair em todo o site)
+   Tamanhos:         --fs-title, --fs-text e --fs-small (três)
+   Botões:           .btn-primary (verde, detalhe dourado) · .btn-secondary (transparente)
+   ========================================================================== */
+:root {
+  --ivory:     #F2EBDD;
+  --sage:    #78947F;
+  --emerald: #185844;
+  --forest:  #102F27;
+  --gold-hsto: #B08A4F;
+
+  --ink:       #111A19;   /* texto (versão anterior) */
+  --footer-bg: var(--forest);  /* rodapé: verde escuro */
+  --btn-green: #284139;        /* verde mais claro, só para botões */
+
+  --sand:   color-mix(in srgb, var(--sage) 16%, var(--ivory));
+  --pale:   color-mix(in srgb, var(--sage) 28%, var(--ivory));
+  --border: color-mix(in srgb, var(--sage) 38%, var(--ivory));
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: var(--font-display);
+  --serif: var(--font-body);
+  --sans: var(--font-display);
+
+  --fs-title: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  --fs-text: 1rem;
+  --fs-small: .875rem;   /* header, rodapé, menus, etiquetas, botões */
+
+  --bg: var(--ivory);
+  --surface: var(--ivory);
+  --text: var(--ink);
+  --text-light: color-mix(in srgb, var(--ink) 70%, var(--ivory));
+  --dark: var(--forest);
+  --white: var(--ivory);
+  --gold: var(--emerald);
+  --gold-light: var(--gold-hsto);
+  --font-color-default: var(--ink);
+  --font-color-headlines: var(--ink);
+  --font-color-black: var(--ink);
+  --font-color-input: var(--ink);
+  --font-color-label: var(--text-light);
+  --font-color-input-icons: var(--text-light);
+  --font-color-icons: var(--emerald);
+  --border-color-default: var(--border);
+  --border-color-container: var(--border);
+  --border-color-input: var(--border);
+  --border-color-image: var(--border);
+  --button-color-primary: var(--btn-green);
+  --button-color-secondary: var(--gold-hsto);
+  --header-h: 96px;
+}
+
+/* ---------- Tipografia ---------- */
+body { background: var(--ivory); color: var(--ink); font-family: var(--font-body); font-size: var(--fs-text); line-height: 1.7; }
+/* três tamanhos: tudo herda; títulos = --fs-title; header/rodapé/secundários = --fs-small */
+body * { font-size: inherit !important; }
+body :is(h1, h2, h3, .display-1, .display-2, .display-3) { font-size: var(--fs-title) !important; font-family: var(--font-display); font-weight: 700; line-height: 1.2; color: var(--ink); }
+body :is(#header, .footer, .nav a, .lang-switcher, .btn, .btn-header, .btn-round, h4, h5, h6, label, .label, .label2, .section-label, .tag-gold, .villa-card-tag, th, .compare-table, .h-card a, .mobile-menu .mobile-book) { font-size: var(--fs-small) !important; }
+body .mobile-menu a:not(.mobile-book) { font-size: var(--fs-text) !important; }
+body :is(h3) em, body :is(h1, h2) em { font-style: normal; color: var(--gold-hsto); }
+/* texto corrido e elementos funcionais: mesma família dos títulos */
+body :is(p, li, label, input, select, textarea, button, th, td, .nav a, .mobile-menu a, .lang-switcher, .btn, .btn-header, .btn-round, .label, .label2, .section-label, .tag-gold, .villa-card-tag, .footer-col a, .footer-bottom, .compare-table) { font-family: var(--font-body); }
+/* etiquetas e destaques pequenos: letra reta anterior */
+body :is(h4, h5, h6, .label, .label2, .section-label, .tag-gold, .villa-card-tag, th) { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+body :is(h4, h5, h6, .label, .label2, .section-label, .tag-gold, .villa-card-tag, th) { font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+
+#header.scrolled { background: color-mix(in srgb, var(--ivory) 95%, transparent); box-shadow: 0 1px 0 var(--border); }
+.nav a { letter-spacing: .08em; font-weight: 500; }
+.fab-wa { background: var(--btn-green); color: var(--ivory); border: 1px solid var(--gold-hsto); }
+.fab-wa svg { fill: var(--ivory); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--emerald); outline: 2px solid color-mix(in srgb, var(--gold-hsto) 55%, transparent); outline-offset: 1px; }
+
+/* ---------- Componentes ---------- */
+.villa-card, .review-card, .booking-box,
+.form-group input, .form-group textarea, .form-group select { background: var(--ivory); }
+.villa-card { border: 1px solid var(--border); box-shadow: 0 10px 40px -24px color-mix(in srgb, var(--forest) 45%, transparent); }
+.villa-card-tag, .tag-gold {
+  background: var(--gold-hsto); color: var(--forest);
+  display: inline-block; padding: .4rem .8rem; border-radius: 2px;
+}
+.label, .section-label { color: var(--emerald); }
+.villas-section { background: var(--sand); }
+
+/* ---------- Botões ----------
+   Principal:  fundo verde escuro, texto Ivory, contorno dourado fino e traço dourado.
+               Hover: passa ao aspeto do secundário (transparente).
+   Secundário: fundo transparente, contorno dourado fino, texto Forest (Ivory sobre
+               fundos escuros). Hover: passa ao aspeto do principal (fundo verde, texto Ivory).
+   Sem hover (telemóvel): estado normal já é identificável; :active dá feedback. */
+.btn, .btn-header, .btn-round {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: .9rem 1.5rem 1rem; border-radius: 2px; border: 1px solid var(--gold-hsto);
+  font-family: var(--font-display); font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: none; box-shadow: none; transform: none; cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.btn::after, .btn-header::after, .btn-round::after {
+  content: ''; position: absolute; left: 50%; bottom: 6px; width: 18px; height: 1px;
+  background: var(--gold-hsto); transform: translateX(-50%); transition: width .3s ease;
+}
+.btn-header { padding: .6rem 1.5rem .7rem; }
+.btn-header::after { bottom: 4px; width: 12px; }
+
+.btn-primary, .btn-header, .btn-round:not(.line):not(.light) { background: var(--btn-green); color: var(--ivory); }
+.btn-secondary, .btn-outline, .btn-outline-white, .btn-round.line, .btn-round.light { background: transparent; color: var(--forest); }
+/* secundário sobre fundos escuros */
+.cta-banner :is(.btn-secondary, .btn-outline, .btn-outline-white), .page-hero :is(.btn-secondary, .btn-outline, .btn-outline-white),
+.h-band-panel :is(.btn-round.light, .btn-round.line), .footer :is(.btn-secondary, .btn-outline) { color: var(--ivory); }
+
+.btn:focus-visible, .btn-header:focus-visible, .btn-round:focus-visible { outline: 2px solid var(--gold-hsto); outline-offset: 3px; }
+@media (hover: hover) {
+  /* hover trocado: principal ganha o aspeto do secundário e vice-versa */
+  .btn-primary:hover, .btn-header:hover, .btn-round:not(.line):not(.light):hover { background: transparent; color: var(--forest); border-color: var(--gold-hsto); }
+  .btn-secondary:hover, .btn-outline:hover, .btn-outline-white:hover, .btn-round.line:hover, .btn-round.light:hover { background: var(--btn-green); color: var(--ivory); border-color: var(--gold-hsto); }
+  .btn:hover::after, .btn-header:hover::after, .btn-round:hover::after { width: 44px; }
+  .cta-banner .btn-primary:hover, .page-hero .btn-primary:hover, .footer .btn-primary:hover, .h-band-panel .btn-round:not(.line):not(.light):hover { color: var(--ivory); border-color: var(--gold-hsto); }
+}
+.btn:active, .btn-header:active, .btn-round:active { opacity: .85; }
+.btn-text { color: var(--emerald); font-family: var(--font-display); }
+.lang-switcher button.active { background: var(--btn-green); color: var(--ivory); }
+.section-header h2 em, .intro-text h2 em { color: var(--gold-hsto); font-style: normal; }
+.section-header::after { content: ''; display: block; width: 56px; height: 2px; background: var(--gold-hsto); margin: 1.6rem auto 0; }
+.nav a::after { background: var(--gold-hsto); height: 2px; }
+.page-hero-bg, .cta-banner-bg { filter: none; }
+.page-hero-overlay { background: linear-gradient(to top, rgba(16,47,39,.75), rgba(16,47,39,.3)); }
+.cta-banner-overlay { background: rgba(16,47,39,.82); }
+.page-hero .label, .cta-banner .label { color: var(--gold-hsto); }
+.page-hero h1, .cta-banner h2, .cta-banner p { color: var(--ivory); }
+.compare-table th { color: var(--emerald); }
+.compare-table td { color: var(--ink); }
+
+/* ---------- Logo ---------- */
+.logo img { display: block; width: auto; filter: none !important; }
+#header .logo img { height: 78px; }
+#header .logo-w { display: none; }
+#header.scrolled .logo img { height: 78px; }
+
+/* ---------- Rodapé ---------- */
+.footer { background: var(--footer-bg); color: var(--ivory); border-top: 4px solid var(--gold-hsto); }
+.footer-brand p { color: var(--ivory); opacity: .85; }
+.footer-col h5 { color: var(--gold-hsto); }
+.footer-col a { color: var(--ivory); opacity: 1; }
+.footer-col a:hover { color: var(--gold-hsto); }
+.footer-bottom { border-top: 1px solid rgba(242,235,221,.2); color: var(--ivory); opacity: .8; }
+.footer .logo-foot { height: 130px; margin-bottom: .5rem; }
+
+/* ---------- Página inicial ---------- */
+
+.h-intro { padding: 4rem 0 3rem; }
+.h-intro-grid { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4.5rem; row-gap: 3rem; align-items: start; }
+.h-offset { position: relative; }
+.h-offset::before { content: ''; position: absolute; left: -1.8rem; top: -1.8rem; width: 55%; height: 45%; background: var(--pale); z-index: 0; }
+.h-offset img { position: relative; z-index: 1; width: 100%; height: 440px; object-fit: cover; display: block; border-radius: 3px; }
+.h-intro h2 { color: var(--emerald); margin: .6rem 0 1.2rem; }
+.h-intro h2 em { color: var(--gold-hsto); font-style: normal; }
+.h-intro p { margin-bottom: 1.6rem; max-width: 36rem; }
+.h-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+.h-wide { grid-column: 1 / -1; }
+.h-wide img { width: 100%; height: 400px; object-fit: cover; display: block; border-radius: 6px; }
+
+.h-band { padding: 2rem 0 4rem; }
+.h-band-grid { display: grid; grid-template-columns: 5fr 7fr; border-radius: 4px; overflow: hidden; }
+.h-band-img { min-height: 420px; }
+.h-band-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.h-band-panel { background: var(--forest); color: var(--ivory); padding: 4rem 4.5rem; display: flex; flex-direction: column; justify-content: center; border-left: 4px solid var(--gold-hsto); }
+.h-band-panel .label { color: var(--gold-hsto); }
+.h-band-panel h2 { color: var(--ivory); margin: .6rem 0 1.2rem; }
+.h-band-panel h2 em { color: var(--gold-hsto); }
+.h-band-panel p { color: var(--ivory); opacity: .9; margin-bottom: 2rem; max-width: 32rem; }
+.h-band-panel .btn-round { align-self: flex-start; }
+
+.h-map { --map-h: 420px; position: relative; isolation: isolate; margin-top: 2rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--gold-hsto); line-height: 0; }
+.h-map iframe, .h-map-hsto { display: block; width: 100%; height: var(--map-h); border: 0; margin: 0; padding: 0; }
+@media (max-width: 768px) { .h-map { --map-h: 320px; } }
+/* mapa 3D HSTO (MapLibre + MapTiler): o iframe do Google fica como alternativa se o mapa não carregar */
+.h-map-hsto[hidden], .h-map.is-hsto iframe { display: none; }
+.h-map-hsto { background: var(--ivory); line-height: normal; font-family: var(--font-body); }
+.h-map-hsto .maplibregl-ctrl-group { background: var(--ivory); border: 1px solid var(--gold-hsto); border-radius: 2px; box-shadow: none; }
+.h-map-hsto .maplibregl-ctrl-group button + button { border-top: 1px solid color-mix(in srgb, var(--gold-hsto) 45%, transparent); }
+.h-map-hsto .maplibregl-ctrl-icon { filter: sepia(1) hue-rotate(95deg) saturate(.7) brightness(.45); }
+.h-map-hsto .maplibregl-ctrl-attrib { background: color-mix(in srgb, var(--ivory) 85%, transparent); color: var(--forest); font-size: 10px; }
+.h-map-hsto .maplibregl-ctrl-attrib a { color: var(--forest); }
+.h-map-hsto .maplibregl-cooperative-gesture-screen { background: color-mix(in srgb, var(--forest) 70%, transparent); font-family: var(--font-body); }
+.h-pin3d { display: block; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; transition: transform .25s ease; transform-origin: 50% 100%; }
+.h-pin3d svg { display: block; overflow: visible; filter: drop-shadow(0 4px 5px color-mix(in srgb, var(--forest) 35%, transparent)); }
+.h-pin3d .body { fill: var(--emerald); stroke: var(--ivory); stroke-width: 2; }
+.h-pin3d .ring { fill: var(--emerald); stroke: var(--gold-hsto); stroke-width: 2; }
+.h-pin3d .dot { fill: var(--gold-hsto); }
+.h-pin3d .sh { fill: color-mix(in srgb, var(--forest) 25%, transparent); }
+.h-pin3d:hover, .h-pin3d:focus-visible { transform: translateY(-3px) scale(1.08); }
+.h-pin3d:focus-visible { outline: 2px solid var(--gold-hsto); outline-offset: 4px; }
+.h-popup .maplibregl-popup-content { background: var(--ivory); color: var(--forest); border: 1px solid var(--gold-hsto); border-radius: 4px; padding: 1rem 1.1rem; box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--forest) 55%, transparent); animation: hPopIn .25s ease; }
+.h-popup .maplibregl-popup-tip { border-top-color: var(--gold-hsto) !important; border-bottom-color: var(--gold-hsto) !important; }
+.h-popup .maplibregl-popup-close-button { color: var(--forest); font-size: 20px; padding: 0 .5rem; }
+.h-pop-name { margin: 0 0 .15rem; font-size: var(--fs-text); color: var(--emerald); font-weight: 600; line-height: 1.3; }
+.h-pop-addr { margin: 0 0 .8rem; font-size: var(--fs-small); line-height: 1.4; }
+.h-pop-btn { display: inline-block; padding: .5rem .9rem; border: 1px solid var(--gold-hsto); border-radius: 2px; background: var(--btn-green); color: var(--ivory); font-size: var(--fs-small); line-height: 1.2; text-decoration: none; transition: background .2s, color .2s; }
+.h-pop-btn:hover, .h-pop-btn:focus-visible { background: transparent; color: var(--forest); }
+@keyframes hPopIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .h-pin3d, .h-popup .maplibregl-popup-content { transition: none; animation: none; } }
+
+.h-cards-sec { padding: 2rem 0 6rem; }
+.h-cards-title { text-align: center; margin-bottom: 3rem; }
+.h-cards-title h2 { color: var(--emerald); }
+.h-cards-title::after { content: ''; display: block; width: 56px; height: 2px; background: var(--gold-hsto); margin: 1.4rem auto 0; }
+.h-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.h-card img { width: 100%; height: 230px; object-fit: cover; display: block; border-radius: 6px; margin-bottom: 1.2rem; }
+.h-card h3 { color: var(--emerald); margin-bottom: .5rem; }
+.h-card p { color: var(--text-light); margin-bottom: .9rem; }
+.h-card a { font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--emerald); border-bottom: 2px solid var(--gold-hsto); padding-bottom: 2px; }
+.h-card a:hover { color: var(--gold-hsto); }
+
+@media (max-width: 960px) {
+    .h-intro-grid, .h-band-grid { grid-template-columns: 1fr; }
+  .h-offset::before { left: -.8rem; top: -.8rem; }
+  .h-offset img { height: 340px; }
+  .h-wide img { height: 280px; }
+  .h-band-panel { padding: 2.5rem 1.8rem; border-left: 0; border-top: 4px solid var(--gold-hsto); }
+  .h-band-img { min-height: 260px; }
+  .h-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  #header .logo img, #header.scrolled .logo img { height: 56px; }
+  .footer .logo-foot { height: 100px; }
+}
+
+/* ---------- Telemóvel: Reservar sai do header e vive no menu hambúrguer ---------- */
+.mobile-menu .mobile-book { display: none; }
+@media (max-width: 1024px) {
+  #header .btn-header, #header .header-right .lang-switcher { display: none; }
+  .mobile-menu .mobile-book { display: inline-flex; margin-top: 1rem; background: var(--btn-green); color: var(--ivory); font-family: var(--font-body); font-weight: 500; padding: .9rem 2.2rem 1rem; }
+  .mobile-menu .mobile-book:hover { color: var(--ivory); }
+}
+@media (max-width: 768px) {
+  :root { --fs-small: .8125rem; }
+  .mobile-menu { gap: 1.5rem; }
+  .nav a, .lang-switcher { letter-spacing: .06em; }
+  .btn, .btn-round { padding: .8rem 1.2rem .9rem; }
+  .footer-grid { gap: 1.6rem; }
+  .h-actions .btn, .h-actions .btn-round { flex: 1 1 auto; }
+}
+.mobile-menu a:not(.mobile-book) { font-weight: 500; }
+
+/* Cabeçalho das páginas interiores: tamanhos originais (exceção aos três tamanhos) */
+body .page-hero h1 { font-size: clamp(2.4rem, 5vw, 4.6rem) !important; letter-spacing: -.02em; line-height: 1.1; }
+body .page-hero .label { font-size: .7rem !important; letter-spacing: .18em; }
+
+/* ---------- Hero da página inicial: layout original + barra de reservas ---------- */
+.h-hero { --hero-gap: 1.5rem; --avail-half: 3.5rem; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: calc(var(--header-h) + var(--hero-gap)) 0 calc(var(--avail-half) + 2rem); display: flex; align-items: flex-start; isolation: isolate; overflow-x: clip; }
+.h-hero .container { width: 100%; max-width: 1360px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; position: relative; }
+.h-hero-text { grid-column: 1 / 6; grid-row: 1; align-self: center; position: relative; z-index: 2; padding: 4rem 1rem 0 0; }
+.h-hero-text h1 { color: var(--emerald); line-height: 1.1; margin: .8rem 0 1.4rem; }
+.h-hero-text h1 em { color: var(--gold-hsto); font-style: normal; }
+.h-hero-text p.lead { color: var(--forest); max-width: 28rem; margin-bottom: 2rem; }
+.h-hero-main { grid-column: 6 / 13; grid-row: 1; aspect-ratio: 3 / 2; min-height: 0; max-height: min(560px, calc(100svh - var(--header-h) - 10rem)); border-radius: 4px; overflow: hidden; z-index: 1; }
+.h-hero-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* barra de reservas */
+.h-avail { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 3; margin-top: 2.25rem; transform: translateY(50%); background: var(--ivory); border: 1px solid var(--gold-hsto); border-radius: 2px; padding: 1rem 1.25rem; display: grid; grid-template-columns: 1.6fr 1fr 1fr .7fr auto; align-items: end; }
+.h-avail-field { display: flex; flex-direction: column; gap: .1rem; padding: 0 1.1rem; border-right: 1px solid color-mix(in srgb, var(--gold-hsto) 45%, transparent); min-width: 0; }
+.h-avail-field:first-child { padding-left: 0; }
+.h-avail label { color: var(--emerald); letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+.h-avail input, .h-avail select { width: 100%; box-sizing: border-box; min-height: 44px; padding: .4rem 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; color: var(--ink); font-family: var(--font-body); appearance: none; -webkit-appearance: none; }
+.h-avail select { background-image: linear-gradient(45deg, transparent 50%, var(--emerald) 50%), linear-gradient(135deg, var(--emerald) 50%, transparent 50%); background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 1.5rem; }
+.h-avail input:focus-visible, .h-avail select:focus-visible { outline: 2px solid var(--gold-hsto); outline-offset: 2px; }
+.h-avail-field.is-invalid :is(input, select) { border-bottom-color: var(--font-color-error); }
+.h-avail .btn-round { margin-left: 1.1rem; white-space: nowrap; background: var(--btn-green); color: var(--ivory); }
+.h-avail-error { grid-column: 1 / -1; margin: .7rem 0 0; color: var(--font-color-error); }
+.h-avail-error[hidden] { display: none; }
+@media (max-width: 1024px) {
+  .h-hero { --avail-half: 5rem; }
+  .h-avail { grid-template-columns: 1fr 1fr 1fr; row-gap: .9rem; }
+  .h-avail-field:first-child { grid-column: 1 / -1; padding-right: 0; border-right: 0; }
+  .h-avail-field:nth-child(2) { padding-left: 0; }
+  .h-avail-field:nth-child(4) { border-right: 0; }
+  .h-avail .btn-round { grid-column: 1 / -1; margin-left: 0; }
+}
+@media (max-width: 960px) {
+  .h-hero { --avail-half: 8rem; display: block; min-height: 0; }
+  .h-hero .container { display: flex; flex-direction: column; gap: 1.5rem; }
+  .h-hero-text { padding: 1rem 0 0; }
+  .h-hero-main { aspect-ratio: auto; max-height: none; min-height: 0; height: 340px; }
+  .h-avail { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .h-hero { --avail-half: 10.5rem; }
+  .h-avail { grid-template-columns: 1fr 1fr; padding: .9rem 1rem 1.1rem; }
+  .h-avail-field, .h-avail-field:nth-child(2), .h-avail-field:nth-child(4) { padding: 0; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--gold-hsto) 45%, transparent); }
+  .h-avail-field:nth-child(2) { padding-right: .6rem; }
+  .h-avail-field:nth-child(3) { padding-left: .6rem; }
+  .h-avail-field:nth-child(4) { grid-column: 1 / -1; }
+  .h-avail .btn-round { width: 100%; }
+}
+@media (max-width: 359px) { .h-hero { --avail-half: 13rem; } .h-avail { grid-template-columns: 1fr; } .h-avail-field:nth-child(n) { padding: 0; } }
+
+/* ---------- Fundo fixo dos heroes (efeito igual ao .cta-banner, sem background-attachment) ----------
+   A camada .fx-img é fixa ao viewport e só é visível dentro da janela recortada (clip-path) do hero;
+   a opacidade (--fx-o) é atualizada em main.js com um decréscimo muito ligeiro durante o scroll. */
+.page-hero { clip-path: inset(0); }
+.fx-img { position: fixed; inset: 0; z-index: -1; background: var(--fx-tint, none), var(--fx-src) center / cover no-repeat; opacity: var(--fx-o, 1); pointer-events: none; will-change: opacity; }
+.page-hero .fx-img { z-index: 0; }
+/* telemóvel: sem fundo fixo (desempenho/compatibilidade); a imagem acompanha o hero */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .fx-img { position: absolute; will-change: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-img { opacity: 1; } }
+
+/* ---------- Continuidade do fundo: a foto da página prolonga-se, esbatida, atrás de todo o conteúdo ----------
+   Camada fixa (fica atrás das secções transparentes e dos hero); o degradê marfim é mais leve no topo e
+   só ganha força para lá de metade do ecrã, por isso a foto continua visível nas laterais e entre secções. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(242,235,221,.68) 0%, rgba(242,235,221,.78) 45%, rgba(242,235,221,.9) 75%, rgba(242,235,221,.96) 100%), var(--page-bg, none) center / cover no-repeat; opacity: var(--page-o, 1); }
+body:has(.h-hero) { --page-bg: url('../images/nazare-1.jpg'); }
+body:has(.fx-img[style*="bg-suites"]) { --page-bg: url('../images/bg-suites.jpg'); }
+body:has(.fx-img[style*="bg-nazare"]) { --page-bg: url('../images/bg-nazare.jpg'); }
+body:has(.fx-img[style*="bg-contacto"]) { --page-bg: url('../images/bg-contacto.jpg'); }
+@media (min-width: 1025px) { .h-hero { --hero-gap: calc(5.5rem + 50px); } }
+
+/* ---------- Transições em onda animadas (experimental) ----------
+   Ondas SVG periódicas em tons verdes, em movimento contínuo (background-position em loop sem emenda).
+   Aplicadas: topo do rodapé, topo do .cta-banner e base do hero das páginas interiores.
+   Para reverter: apagar este bloco e repor border-top: 4px solid var(--gold-hsto) no .footer. */
+.footer { position: relative; border-top: 0; }
+.footer::before, .cta-banner::before { content: ''; position: absolute; left: 0; right: 0; height: clamp(26px, 4.5vw, 64px); pointer-events: none; z-index: 1; animation: hsto-wave 28s linear infinite; }
+.footer::before { bottom: calc(100% - 1px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23102F27' fill-opacity='1' d='M0 70 C240 52 480 52 720 70 S1200 88 1440 70 V100 H0Z'/%3E%3C/svg%3E") bottom / 1200px 100% repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23185844' fill-opacity='0.85' d='M0 55 C240 35 480 35 720 55 S1200 75 1440 55 V100 H0Z'/%3E%3C/svg%3E") bottom / 1800px 100% repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%2378947F' fill-opacity='0.5' d='M0 40 C240 20 480 20 720 40 S1200 60 1440 40 V100 H0Z'/%3E%3C/svg%3E") bottom / 900px 100% repeat-x; }
+.cta-banner::before { top: -1px; transform: rotate(180deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F2EBDD' fill-opacity='1' d='M0 70 C240 52 480 52 720 70 S1200 88 1440 70 V100 H0Z'/%3E%3C/svg%3E") bottom / 1200px 100% repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%2378947F' fill-opacity='0.4' d='M0 55 C240 35 480 35 720 55 S1200 75 1440 55 V100 H0Z'/%3E%3C/svg%3E") bottom / 1800px 100% repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%2378947F' fill-opacity='0.2' d='M0 40 C240 20 480 20 720 40 S1200 60 1440 40 V100 H0Z'/%3E%3C/svg%3E") bottom / 900px 100% repeat-x; }
+@keyframes hsto-wave { from { background-position: 0 100%, 0 100%, 0 100%; } to { background-position: -1200px 100%, 1800px 100%, -900px 100%; } }
+.page-hero { --wv: clamp(22px, 3.5vw, 48px); -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wv) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V55C1200 75 960 75 720 55S240 35 0 55Z'/%3E%3C/svg%3E") bottom left / 1200px var(--wv) repeat-x; mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wv) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V55C1200 75 960 75 720 55S240 35 0 55Z'/%3E%3C/svg%3E") bottom left / 1200px var(--wv) repeat-x; animation: hsto-wave-mask 24s linear infinite; }
+@keyframes hsto-wave-mask { from { -webkit-mask-position: top, 0 bottom; mask-position: top, 0 bottom; } to { -webkit-mask-position: top, 1200px bottom; mask-position: top, 1200px bottom; } }
+@media (prefers-reduced-motion: reduce) { .footer::before, .cta-banner::before, .page-hero { animation: none; } }
+
+/* ---------- Homepage: composição do hero e gestor de reservas ---------- */
+:root { --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 12'%3E%3Cpath fill='none' stroke='%23B08A4F' stroke-width='1.4' stroke-linecap='round' d='M2 6c4-6 8-6 11 0s7 6 11 0 8-6 11 0 5 4 9 0'/%3E%3C/svg%3E"); }
+.h-hero-text .label { display: flex; align-items: center; gap: .8rem; }
+.h-hero-text .label::before { content: ''; width: 2.2rem; height: 1px; background: var(--gold-hsto); }
+.h-hero-text h1 { letter-spacing: -.015em; }
+.h-hero-text p.lead { padding-left: 1rem; border-left: 2px solid var(--gold-hsto); }
+.h-hero-main { position: relative; overflow: visible; box-shadow: 0 24px 50px -28px rgba(16,47,39,.55); }
+.h-hero-main img { border-radius: 4px; }
+.h-hero-main::before { content: ''; position: absolute; inset: 0; transform: translate(16px, 16px); border: 1px solid var(--gold-hsto); border-radius: 4px; z-index: -1; pointer-events: none; }
+.h-hero-badge { position: absolute; left: -1.5rem; bottom: 2rem; z-index: 2; background: var(--ivory); border: 1px solid var(--gold-hsto); border-radius: 2px; padding: .8rem 1.2rem; color: var(--forest); box-shadow: 0 14px 30px -18px rgba(16,47,39,.6); display: grid; gap: .35rem; }
+.h-hero-badge::after { content: ''; height: 10px; background: var(--wave) left center / auto 100% no-repeat; }
+.h-avail { box-shadow: 0 22px 50px -26px rgba(16,47,39,.55); border-top: 2px solid var(--emerald); padding-block: 1.25rem 1.1rem; }
+.h-avail .btn-round { align-self: stretch; display: inline-flex; align-items: center; justify-content: center; }
+.h-avail-field { padding-block: .1rem; }
+.h-intro .label, .h-band .label, .h-cards-sec .label { display: flex; align-items: center; gap: .8rem; }
+.h-intro .label::after, .h-band .label::after, .h-cards-sec .label::after { content: ''; width: 36px; height: 9px; background: var(--wave) left center / contain no-repeat; }
+@media (max-width: 1024px) { .h-hero-badge { left: 1rem; bottom: 1rem; } .h-hero-main::before { transform: translate(10px, 10px); } }
+@media (max-width: 768px) { .h-hero-main::before { display: none; } .h-hero-badge { left: .75rem; bottom: .75rem; padding: .6rem .9rem; } }
+
+/* ---------- Contacto: foto de fundo sempre visível e fixa (sem esbatimento); o véu marfim mantém-se leve ---------- */
+body:has(.fx-img[style*="bg-contacto"])::before { background: linear-gradient(to bottom, rgba(242,235,221,.66), rgba(242,235,221,.74)), var(--page-bg) center / cover no-repeat; opacity: 1; }
+
+/* ---------- Homepage: continuidade abaixo do gestor de reservas ----------
+   Marfim → verde-sálvia suave (localização, com onda no topo) → marfim; a foto já desapareceu nesta zona. */
+.h-intro { background: var(--ivory); }
+/* A onda ancora-se ao próprio gestor de reservas (o hero pode ser mais alto que o conteúdo), por isso passa sempre a meio do formulário.
+   Fica atrás dos campos (z-index -1) e a secção seguinte, opaca e posicionada, tapa o excesso por baixo. */
+.h-hero .container { --wv: clamp(26px, 4vw, 56px); }
+/* A onda vive no contentor (sem stacking context próprio) e não dentro do formulário, para ficar por baixo da borda dele. O fim do contentor coincide com o meio do formulário (translateY 50%). */
+.h-hero .container::after { content: ''; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: calc(100% - var(--wv) / 2); height: 100vh; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F2EBDD' d='M0 60C240 25 480 25 720 60S1200 95 1440 60V100H0Z'/%3E%3C/svg%3E") 0 0 / 100vw var(--wv) repeat-x, linear-gradient(var(--ivory), var(--ivory)) 0 100% / 100% calc(100% - var(--wv) + 1px) no-repeat; animation: hsto-sway 34s linear infinite; }
+.h-intro { position: relative; }
+.h-band { --sage-tint: #DFE0D0; position: relative; margin-top: clamp(26px, 4vw, 56px); padding-top: 3rem; background: var(--sage-tint); }
+.h-band::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(26px, 4vw, 56px); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23DFE0D0' d='M0 60C240 25 480 25 720 60S1200 95 1440 60V100H0Z'/%3E%3C/svg%3E") 0 100% / 100vw 100% repeat-x; animation: hsto-sway-b 38s linear infinite; }
+.h-cards-sec { background: var(--ivory); position: relative; padding-top: 4rem; }
+.h-cards-sec::before { content: ''; position: absolute; left: 50%; top: 1.5rem; width: 56px; height: 14px; transform: translateX(-50%); background: var(--wave) center / contain no-repeat; opacity: .8; }
+
+/* Gestor de reservas transparente: a onda do hero fica visível a atravessá-lo a meio (foto por cima, marfim por baixo) */
+.h-avail { background: color-mix(in srgb, var(--ivory) 94%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* Ondas animadas da homepage: o deslocamento é só do padrão (um período = largura do ecrã), por isso a posição e a forma não mudam */
+.h-band::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(26px, 4vw, 56px); pointer-events: none; z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F2EBDD' d='M0 60C240 25 480 25 720 60S1200 95 1440 60V100H0Z'/%3E%3C/svg%3E") 0 100% / 100vw 100% repeat-x; animation: hsto-sway-b 44s linear infinite reverse; }
+@keyframes hsto-sway { from { background-position: 0 0, 0 100%; } to { background-position: 100vw 0, 0 100%; } }
+@keyframes hsto-sway-b { from { background-position: 0 100%; } to { background-position: 100vw 100%; } }
+@media (prefers-reduced-motion: reduce) { .h-hero .container::after, .h-band::before, .h-band::after { animation: none; } }
+
+.h-card img[src$="img_ondaspraiadonorte.jpg"] { object-position: 50% 60%; }
+
+/* ==========================================================================
+   REFINAMENTO — luxo discreto (camada final; não altera classes nem HTML base)
+   Princípio: menos coisas, melhor escolhidas, mais espaço, mais impacto.
+   Para reverter: apagar este bloco até ao fim do ficheiro.
+   ========================================================================== */
+:root {
+  --fs-title: clamp(2rem, 1.35rem + 2.3vw, 3.25rem);
+  --fs-display: clamp(2.6rem, 1.5rem + 3.6vw, 4.6rem);
+  --fs-h3: clamp(1.35rem, 1.1rem + .8vw, 1.75rem);
+  --fs-text: 1.0625rem;
+  --fs-small: .78rem;
+  --fs-label: .7rem;
+  --space-section: clamp(6rem, 4rem + 8vw, 11rem);
+  --hair: color-mix(in srgb, var(--gold-hsto) 45%, transparent);
+  --text-light: color-mix(in srgb, var(--ink) 66%, var(--ivory));
+  --header-h: 88px;
+  --ease-calm: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------- Tipografia: contraste claro entre títulos, texto, etiquetas e botões ---------- */
+body { line-height: 1.8; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body :is(h1, h2, .display-1, .display-2) { font-weight: 400; line-height: 1.12; letter-spacing: -.012em; }
+:where(body) :where(h1, h2) { color: var(--forest); }
+body :is(h1, h2, h3) em { font-style: italic !important; font-weight: 400; color: var(--gold-hsto); }
+body :is(h3, .h3-refine) { font-size: var(--fs-h3) !important; font-weight: 400 !important; line-height: 1.25; letter-spacing: -.005em; }
+body h2.display-3 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.6rem) !important; font-weight: 400; line-height: 1.15; }
+body :is(h4, h5, h6, .label, .label2, .section-label, th) { font-size: var(--fs-label) !important; letter-spacing: .24em; font-weight: 500; }
+body p { color: var(--text-light); }
+body .lead, body .body-lg { max-width: 34rem; }
+.btn, .btn-header, .btn-round { letter-spacing: .16em; font-weight: 500; padding: 1rem 1.9rem 1.05rem; }
+.btn::after, .btn-header::after, .btn-round::after { width: 12px; opacity: .8; }
+.btn-header { padding: .7rem 1.6rem .8rem; }
+
+/* Botões secundários passam a ligação de texto: menos botões, mais calma */
+:is(.h-hero-text, .h-intro) .btn-round.line {
+  background: none; border: 0; padding: 1rem .2rem; color: var(--forest);
+  text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: .55em; text-decoration-thickness: 1px;
+}
+:is(.h-hero-text, .h-intro) .btn-round.line::after { display: none; }
+@media (hover: hover) { :is(.h-hero-text, .h-intro) .btn-round.line:hover { background: none; color: var(--emerald); text-decoration-color: var(--gold-hsto); } }
+.h-actions { gap: 1.6rem; align-items: center; }
+
+/* ---------- Header: mais leve ---------- */
+#header.scrolled { background: color-mix(in srgb, var(--ivory) 92%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--forest) 8%, transparent); }
+#header .logo img, #header.scrolled .logo img { height: 62px; }
+.nav a { letter-spacing: .18em; }
+.nav a::after { height: 1px; }
+
+/* ---------- Hero: Nazaré + mar + HSTO + estadia ---------- */
+body:has(.h-hero)::before { background: linear-gradient(to bottom, rgba(242,235,221,.82) 0%, rgba(242,235,221,.86) 45%, rgba(242,235,221,.93) 75%, rgba(242,235,221,.97) 100%), var(--page-bg, none) center / cover no-repeat; }
+body .h-hero-text h1 { font-size: var(--fs-display) !important; line-height: 1.04; letter-spacing: -.02em; color: var(--forest); margin: 1.4rem 0 1.8rem; }
+.h-hero-text { padding-top: 2rem; }
+.h-hero-text p.lead { border-left: 0; padding-left: 0; color: var(--text-light); max-width: 26rem; margin-bottom: 2.6rem; }
+.h-hero-text .label::before { width: 2.6rem; background: var(--hair); }
+.h-hero-main { box-shadow: none; border-radius: 2px; aspect-ratio: 4 / 3; max-height: min(640px, calc(100svh - var(--header-h) - 9rem)); }
+.h-hero-main::before, .h-hero-badge { display: none; }
+.h-hero-main img { border-radius: 2px; object-position: 50% 55%; }
+
+/* barra de reservas: integrada, discreta */
+.h-avail { border: 1px solid var(--hair); border-top: 1px solid var(--hair); box-shadow: 0 30px 60px -48px rgba(16,47,39,.45); background: color-mix(in srgb, var(--ivory) 96%, transparent); padding: 1.35rem 1.5rem 1.2rem; }
+.h-avail label { font-family: 'Inter', -apple-system, sans-serif; font-size: .66rem !important; letter-spacing: .22em; color: var(--sage); }
+.h-avail-field { border-right-color: color-mix(in srgb, var(--gold-hsto) 28%, transparent); }
+.h-avail input, .h-avail select { color: var(--forest); }
+.h-avail .btn-round { padding-inline: 2rem; }
+
+/* ---------- Ritmo vertical: uma ideia por ecrã ---------- */
+.section { padding-block: var(--space-section); }
+.h-intro { padding: var(--space-section) 0 0; }
+.h-cards-sec { padding: var(--space-section) 0 calc(var(--space-section) + 2rem); }
+
+/* etiquetas sem ornamentos repetidos */
+.h-intro .label::after, .h-band .label::after, .h-cards-sec .label::after, .h-cards-sec::before, .h-cards-title::after { display: none; }
+
+/* ---------- O alojamento: fotografia com presença ---------- */
+.h-intro-grid { grid-template-columns: 6fr 5fr; column-gap: clamp(3rem, 7vw, 8rem); row-gap: var(--space-section); align-items: center; }
+.h-offset::before { display: none; }
+.h-offset img { height: auto; aspect-ratio: 4 / 5; max-height: 760px; border-radius: 2px; }
+.h-intro h2 { color: var(--forest); margin: 1.4rem 0 1.8rem; }
+.h-intro p { margin-bottom: 2.4rem; max-width: 30rem; }
+/* fotografia panorâmica de margem a margem */
+.h-wide { width: 100vw; margin-left: calc(50% - 50vw); }
+.h-wide img { height: clamp(360px, 52vw, 760px); border-radius: 0; }
+
+/* ---------- Pausa: momento de silêncio visual ---------- */
+.h-quote { background: var(--ivory); padding: var(--space-section) 0 calc(var(--space-section) + 1rem); text-align: center; position: relative; }
+.h-quote .container { display: flex; flex-direction: column; align-items: center; gap: 2.2rem; }
+body .h-quote-text { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem) !important; line-height: 1.25; color: var(--forest); max-width: 22ch; margin: 0; }
+.h-quote .label { color: var(--sage); }
+
+/* ---------- Localização ---------- */
+.h-band { padding: calc(var(--space-section) - 2rem) 0 var(--space-section); }
+.h-band-grid { grid-template-columns: 7fr 5fr; border-radius: 2px; }
+.h-band-img { min-height: clamp(420px, 44vw, 640px); }
+.h-band-panel { border-left: 0; padding: clamp(3rem, 5vw, 5.5rem); }
+.h-band-panel p { opacity: .82; color: var(--ivory); }
+.h-map { margin-top: clamp(3rem, 6vw, 6rem); border-radius: 2px; border-color: var(--hair); }
+
+/* ---------- Experiências: composição editorial em vez de caixas alinhadas ---------- */
+.h-cards-title { margin: 0 auto clamp(4rem, 7vw, 7rem); max-width: 40rem; }
+.h-cards-title .label { justify-content: center; margin-bottom: 1.2rem; }
+.h-cards-title h2 { color: var(--forest); }
+.h-cards { gap: clamp(2rem, 4vw, 4.5rem); align-items: start; }
+.h-card:nth-child(2) { margin-top: clamp(4rem, 8vw, 8rem); }
+.h-card img { height: auto; aspect-ratio: 3 / 4; border-radius: 2px; margin-bottom: 1.8rem; }
+.h-card h3 { color: var(--forest); margin-bottom: .7rem; }
+.h-card p { margin-bottom: 1.3rem; max-width: 24rem; }
+.h-card a { border-bottom-width: 1px; border-bottom-color: var(--hair); padding-bottom: 4px; letter-spacing: .2em; }
+
+/* ---------- Páginas interiores ---------- */
+.page-hero { height: 68vh; min-height: 460px; padding-bottom: clamp(4rem, 7vw, 6.5rem); }
+.page-hero-overlay { background: linear-gradient(to top, rgba(16,47,39,.62) 0%, rgba(16,47,39,.12) 70%); }
+body .page-hero h1 { font-weight: 400; letter-spacing: -.025em; font-size: clamp(2.8rem, 6vw, 5.4rem) !important; }
+body .page-hero .label { letter-spacing: .26em; }
+.section-header { margin-bottom: clamp(4rem, 7vw, 7rem) !important; }
+.section-header::after { width: 40px; height: 1px; margin-top: 2.2rem; }
+.section-header h2 { color: var(--forest); }
+/* Quartos e Nazaré: fotografia maior, texto mais respirado */
+body .villa-row { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 6vw, 7rem); margin-bottom: clamp(6rem, 10vw, 10rem); }
+body .villa-row.flip { grid-template-columns: 5fr 7fr; }
+body .villa-row .img-col img { aspect-ratio: 5 / 4; border-radius: 2px; }
+body .villa-row h2 { font-size: var(--fs-title) !important; }
+.villa-card-tag, .tag-gold { background: none; color: var(--emerald); padding: 0; border-radius: 0; font-family: 'Inter', -apple-system, sans-serif; font-size: var(--fs-label) !important; letter-spacing: .24em; }
+.villa-features { gap: .4rem 1.6rem; }
+body .exp-detail-grid { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 6vw, 7rem); margin-bottom: clamp(6rem, 10vw, 10rem); }
+body .exp-detail-grid:nth-child(even) { grid-template-columns: 5fr 7fr; }
+body .exp-detail-img img { aspect-ratio: 5 / 4; border-radius: 2px; }
+body .exp-detail-text { max-width: 30rem; }
+.tip-icon { stroke: var(--sage) !important; }
+.cta-banner { padding-block: calc(var(--space-section) + 1rem); }
+.cta-banner-overlay { background: rgba(16,47,39,.86); }
+.villa-card { box-shadow: none; border-color: color-mix(in srgb, var(--sage) 25%, var(--ivory)); border-radius: 2px; }
+.compare-table td, .compare-table th { border-bottom-color: color-mix(in srgb, var(--sage) 25%, var(--ivory)) !important; }
+
+/* ---------- Rodapé ---------- */
+.footer .logo-foot { height: 110px; }
+.footer-col h5 { letter-spacing: .24em; }
+.footer-bottom { opacity: .65; }
+
+/* ---------- Movimento: mais lento e mais calmo ---------- */
+.reveal { transform: translateY(18px); transition: opacity 1.1s var(--ease-calm), transform 1.1s var(--ease-calm); }
+.footer::before, .cta-banner::before { animation-duration: 90s; }
+.page-hero { animation-duration: 90s !important; }
+.h-hero .container::after { animation-duration: 110s; }
+.h-band::before { animation-duration: 120s; }
+.h-band::after { animation-duration: 130s; }
+.fab { box-shadow: 0 10px 24px -14px rgba(16,47,39,.6); }
+
+@media (min-width: 1025px) { .h-hero { --hero-gap: 3.5rem; } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .h-intro-grid { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .h-cards { grid-template-columns: 1fr 1fr; }
+  .h-card:nth-child(2) { margin-top: 5rem; }
+  .h-card:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 4vw, 4.5rem); align-items: end; }
+  .h-card:nth-child(3) img { grid-row: 1 / span 3; aspect-ratio: 4 / 3; margin-bottom: 0; }
+}
+
+/* ---------- Telemóvel: repensado, não apenas reduzido ---------- */
+@media (max-width: 960px) {
+  .h-hero { --avail-half: 0px; padding-bottom: 3rem; }
+  .h-hero .container { gap: 0; }
+  .h-hero-text { padding-top: 1.5rem; }
+  .h-hero-main { order: 0; height: auto; aspect-ratio: 4 / 5; max-height: 72svh; margin: 2.6rem calc(-1 * clamp(1.25rem, 5vw, 4rem)) 0; border-radius: 0; }
+  .h-hero-main img { border-radius: 0; }
+  .h-avail { transform: none; margin-top: -3.5rem; margin-inline: .25rem; }
+  .h-hero .container::after { top: calc(100% - 6rem); }
+  .h-intro-grid { grid-template-columns: 1fr; row-gap: 3.5rem; }
+  .h-offset img { aspect-ratio: 4 / 5; max-height: 80svh; }
+  .h-wide img { height: 62vw; min-height: 300px; }
+  .h-band-grid { grid-template-columns: 1fr; }
+  .h-band-panel { border-top: 0; }
+  body .villa-row, body .villa-row.flip, body .exp-detail-grid, body .exp-detail-grid:nth-child(even) { grid-template-columns: 1fr; gap: 2.4rem; }
+}
+@media (max-width: 768px) {
+  :root { --space-section: 5.5rem; --fs-small: .75rem; }
+  #header .logo img, #header.scrolled .logo img { height: 52px; }
+  .h-actions { gap: 1rem 1.4rem; }
+  .h-actions .btn-round.line { flex: 0 0 auto; }
+  .h-cards { grid-template-columns: 1fr; row-gap: 4.5rem; }
+  .h-card:nth-child(2) { margin-top: 0; }
+  .h-card:nth-child(3) { display: block; }
+  .h-card:nth-child(3) img { aspect-ratio: 3 / 4; margin-bottom: 1.8rem; }
+  .h-card img { aspect-ratio: 4 / 5; }
+  .h-quote .container { gap: 1.6rem; }
+  .page-hero { height: 58svh; min-height: 400px; }
+  .h-map { margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4rem)); border-radius: 0; border-inline: 0; }
+}
+@media (max-width: 640px) {
+  .h-avail { margin-top: -2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { transition: none; transform: none; opacity: 1; } }
+
+/* ==========================================================================
+   PÁGINAS INTERIORES — Suites · Experiência · Contacto
+   Mesma linguagem da homepage, aplicada só a body.pg-suites / .pg-exp / .pg-contacto
+   (a homepage não é afetada). Para reverter: apagar este bloco até ao fim do ficheiro.
+   ========================================================================== */
+
+/* ---------- Base comum ---------- */
+body[class*="pg-"] .section-header { max-width: 44rem; margin-inline: auto; }
+body[class*="pg-"] .section-header p { max-width: 32rem; margin-inline: auto; }
+body[class*="pg-"] .page-hero .label { color: color-mix(in srgb, var(--ivory) 80%, transparent); }
+/* entrada das fotografias: fade + escala muito ligeira */
+body[class*="pg-"] .reveal img { transform: scale(1.035); transition: transform 1.8s var(--ease-calm); }
+body[class*="pg-"] .reveal.visible img { transform: none; }
+@media (hover: hover) {
+  body[class*="pg-"] :is(.img-col, .exp-detail-img, .villa-card-img) { overflow: hidden; }
+  body[class*="pg-"] :is(.img-col, .exp-detail-img, .villa-card-img) img { transition: transform 1.8s var(--ease-calm); }
+  body[class*="pg-"] :is(.img-col, .exp-detail-img, .villa-card-img):hover img { transform: scale(1.02); }
+}
+/* ação secundária como ligação de texto (igual à homepage) */
+body[class*="pg-"] :is(.villa-row, .villa-card) .btn-outline {
+  background: none; border: 0; padding: 1rem .2rem; color: var(--forest);
+  text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: .55em; text-decoration-thickness: 1px;
+}
+body[class*="pg-"] :is(.villa-row, .villa-card) .btn-outline::after { display: none; }
+@media (hover: hover) { body[class*="pg-"] :is(.villa-row, .villa-card) .btn-outline:hover { background: none; color: var(--emerald); text-decoration-color: var(--gold-hsto); } }
+
+/* Pausa: uma fotografia de margem a margem e uma frase */
+.pg-pause { background: var(--ivory); padding: 0 0 var(--space-section); text-align: center; position: relative; }
+.pg-pause-img { overflow: hidden; }
+.pg-pause-img img { display: block; width: 100%; height: clamp(380px, 54vw, 820px); object-fit: cover; }
+.pg-pause .container { padding-top: clamp(3.5rem, 6vw, 6rem); display: flex; flex-direction: column; align-items: center; gap: 1.8rem; }
+body .pg-pause-text { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 1.05rem + 2.1vw, 2.7rem) !important; line-height: 1.3; color: var(--forest); max-width: 34ch; margin: 0; }
+.pg-pause .label { color: var(--sage); }
+
+/* ---------- SUITES ---------- */
+body.pg-suites .villa-row { align-items: center; }
+body.pg-suites .villa-row .text-col { max-width: 30rem; }
+body.pg-suites .villa-row .tag-gold { display: block; margin-bottom: 1.4rem !important; color: var(--sage); font-family: 'Inter', -apple-system, sans-serif !important; }
+body.pg-suites .villa-row h2 { margin: 0 0 1.4rem !important; color: var(--forest); }
+body.pg-suites .villa-row .body-lg { font-size: var(--fs-text) !important; line-height: 1.85; margin-bottom: 2.2rem !important; }
+/* características: presentes mas discretas */
+body[class*="pg-"] .villa-features { gap: .55rem 1.8rem; margin-bottom: 2.4rem !important; padding-top: 1.2rem; border-top: 1px solid color-mix(in srgb, var(--sage) 30%, var(--ivory)); }
+body[class*="pg-"] .villa-features li { font-family: 'Inter', -apple-system, sans-serif; font-size: .7rem !important; letter-spacing: .16em; text-transform: uppercase; color: var(--text-light); }
+body[class*="pg-"] .villa-features li::before { display: none; }
+body.pg-suites .villa-row .text-col > div { gap: 1.4rem !important; align-items: center; }
+
+/* Farol: fotografia panorâmica e texto em duas colunas por baixo */
+body.pg-suites #farol { grid-template-columns: 1fr; gap: clamp(2.5rem, 4vw, 4rem); }
+body.pg-suites #farol .img-col img { aspect-ratio: 21 / 10; }
+body.pg-suites #farol .text-col { max-width: none; display: grid; grid-template-columns: 5fr 6fr; column-gap: clamp(3rem, 7vw, 8rem); align-items: start; }
+body.pg-suites #farol .text-col > :is(.tag-gold, h2) { grid-column: 1; }
+body.pg-suites #farol .text-col > :not(.tag-gold):not(h2) { grid-column: 2; }
+body.pg-suites #farol .text-col > .tag-gold { grid-row: 1; }
+body.pg-suites #farol .text-col > h2 { grid-row: 2; }
+body.pg-suites #farol .text-col > .body-lg { grid-row: 1 / span 2; align-self: end; }
+/* Sete Saias: texto à esquerda, retrato à direita */
+body.pg-suites #sete-saias { grid-template-columns: 6fr 5fr; }
+body.pg-suites #sete-saias .img-col img { aspect-ratio: 4 / 5; }
+/* Canhão: imagem grande à esquerda, texto alinhado em baixo */
+body.pg-suites #canhao { grid-template-columns: 7fr 4fr; align-items: end; }
+body.pg-suites #canhao .img-col img { aspect-ratio: 5 / 4; }
+/* Salgado: texto à esquerda, imagem larga à direita */
+body.pg-suites #salgado { grid-template-columns: 4fr 7fr; margin-bottom: clamp(5rem, 8vw, 8rem) !important; }
+body.pg-suites #salgado .img-col img { aspect-ratio: 3 / 2; }
+
+/* restantes quartos: sem caixas, só fotografia e texto */
+body.pg-suites #toggleMore { background: transparent; color: var(--forest); }
+@media (hover: hover) { body.pg-suites #toggleMore:hover { background: var(--btn-green); color: var(--ivory); } }
+body.pg-suites #moreRooms { margin-top: clamp(4rem, 7vw, 6rem) !important; }
+body.pg-suites #roomGrid { gap: clamp(3.5rem, 5vw, 5rem) clamp(2rem, 3.5vw, 3.5rem); }
+body.pg-suites .villa-card { background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+body.pg-suites .villa-card:hover { transform: none; box-shadow: none; }
+body.pg-suites .villa-card-img { aspect-ratio: 4 / 5; border-radius: 2px; }
+body.pg-suites .villa-card-tag { background: var(--ivory); color: var(--forest); padding: .4rem .75rem; top: 1rem; left: 1rem; }
+body.pg-suites .villa-card-body { padding: 1.6rem 0 0; }
+body.pg-suites .villa-card-body h3 { color: var(--forest); margin-bottom: .6rem; }
+body.pg-suites .villa-card-body p { color: var(--text-light); margin-bottom: 1.2rem; }
+body.pg-suites .villa-card .villa-features { margin-bottom: .6rem !important; }
+
+/* tabela comparativa: mais leve */
+body.pg-suites section.section-sm[style] { background: transparent !important; padding-block: var(--space-section) !important; border-top: 1px solid color-mix(in srgb, var(--sage) 25%, var(--ivory)); }
+body.pg-suites .compare-table { max-width: 940px; margin: 3.5rem auto 0; }
+body.pg-suites .compare-table td:first-child { font-weight: 400; color: var(--forest); }
+body.pg-suites .compare-table :is(th, td) { padding: 1.05rem 1rem; }
+
+/* ---------- EXPERIÊNCIA ---------- */
+body.pg-exp > .section:first-of-type .reveal { max-width: 760px !important; }
+/* Praia do Norte em destaque: fotografia de margem a margem */
+body.pg-exp .exp-detail-grid.exp-feature { grid-template-columns: 1fr; gap: clamp(3rem, 5vw, 4.5rem); }
+body.pg-exp .exp-feature .exp-detail-img { width: 100vw; margin-left: calc(50% - 50vw); }
+body.pg-exp .exp-feature .exp-detail-img img { aspect-ratio: auto; height: clamp(420px, 60vw, 860px); border-radius: 0; }
+body.pg-exp .exp-feature .exp-detail-text { max-width: none; display: grid; grid-template-columns: 5fr 6fr; column-gap: clamp(3rem, 7vw, 8rem); }
+body.pg-exp .exp-feature .exp-detail-text > :is(.label, h2) { grid-column: 1; }
+body.pg-exp .exp-feature .exp-detail-text > .label { grid-row: 1; }
+body.pg-exp .exp-feature .exp-detail-text > h2 { grid-row: 2; }
+body.pg-exp .exp-feature .exp-detail-text > :not(.label):not(h2) { grid-column: 2; }
+body.pg-exp .exp-feature .exp-detail-text > p:not(.label) { grid-row: 1 / span 2; align-self: end; }
+body.pg-exp .exp-detail-text .label { color: var(--sage); }
+body.pg-exp .exp-detail-text h2 { color: var(--forest); }
+body.pg-exp .tip-list { padding-top: 1.2rem; border-top: 1px solid color-mix(in srgb, var(--sage) 30%, var(--ivory)); }
+body.pg-exp .tip-item { font-size: .95rem !important; color: var(--text-light); }
+/* segunda metade: gastronomia em retrato, tradições em formato largo */
+body.pg-exp .pg-pause + .section-sm { padding-top: 0; }
+body.pg-exp .pg-pause + .section-sm .exp-detail-grid:first-child { grid-template-columns: 5fr 6fr; }
+body.pg-exp .pg-pause + .section-sm .exp-detail-grid:first-child .exp-detail-img img { aspect-ratio: 4 / 5; }
+body.pg-exp .pg-pause + .section-sm .exp-detail-grid:nth-child(2) { grid-template-columns: 4fr 7fr; }
+body.pg-exp .pg-pause + .section-sm .exp-detail-grid:nth-child(2) .exp-detail-img img { aspect-ratio: 3 / 2; }
+/* lista editorial de sítios: sem caixas */
+.exp-more { border-top: 1px solid color-mix(in srgb, var(--sage) 25%, var(--ivory)); }
+.exp-more-head { text-align: center; max-width: 40rem; margin: 0 auto clamp(4rem, 7vw, 6.5rem); }
+.exp-more-head .label { margin-bottom: 1.2rem; color: var(--sage); }
+.exp-more-list { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(3rem, 7vw, 7rem); counter-reset: exp; }
+.exp-more-list li { counter-increment: exp; padding: 2.2rem 0 2.4rem; border-top: 1px solid color-mix(in srgb, var(--sage) 30%, var(--ivory)); display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; }
+.exp-more-list li::before { content: counter(exp, decimal-leading-zero); grid-row: 1 / span 2; font-family: 'Inter', -apple-system, sans-serif; font-size: .7rem; letter-spacing: .2em; color: var(--sage); padding-top: .55rem; }
+.exp-more-list h3 { color: var(--forest); margin: 0 0 .5rem; }
+.exp-more-list p { margin: 0; max-width: 26rem; }
+
+/* ---------- CONTACTO ---------- */
+body.pg-contacto:has(.fx-img)::before { background: linear-gradient(to bottom, rgba(242,235,221,.86), rgba(242,235,221,.93)), var(--page-bg) center / cover no-repeat; }
+body.pg-contacto .page-hero + .section { padding-block: var(--space-section) calc(var(--space-section) + 2rem); }
+body.pg-contacto .contact-grid { grid-template-columns: 4fr 7fr; gap: clamp(4rem, 9vw, 9rem); max-width: 1120px; margin-inline: auto; }
+body.pg-contacto .contact-info h3 { font-size: var(--fs-title) !important; line-height: 1.12; color: var(--forest); margin-bottom: 1.6rem; }
+body.pg-contacto .contact-info > p { margin-bottom: 3rem; max-width: 24rem; }
+body.pg-contacto .contact-item { padding-block: 1.4rem; gap: 1.2rem; border-bottom-color: color-mix(in srgb, var(--sage) 28%, var(--ivory)); align-items: center; }
+body.pg-contacto .contact-item:first-of-type { border-top: 1px solid color-mix(in srgb, var(--sage) 28%, var(--ivory)); }
+body.pg-contacto .contact-item-icon { width: 20px; height: 20px; background: none; border-radius: 0; }
+body.pg-contacto .contact-item-icon svg.i { width: 18px; height: 18px; stroke: var(--sage); stroke-width: 1.4; }
+body.pg-contacto .contact-item-text .label2 { color: var(--sage); margin-bottom: .25rem; }
+body.pg-contacto .contact-item-text a { font-weight: 400; color: var(--forest); }
+/* formulário sem caixa: linhas discretas e muito espaço */
+body.pg-contacto #contactForm { padding-top: .4rem; }
+body.pg-contacto #suggestNote { font-style: italic; font-size: .95rem !important; margin-bottom: 2.6rem !important; }
+body.pg-contacto .form-row { gap: clamp(1.5rem, 3vw, 2.75rem); }
+body.pg-contacto .form-group { margin-bottom: 2.4rem; }
+body.pg-contacto .form-group label { font-family: 'Inter', -apple-system, sans-serif; font-size: .66rem !important; letter-spacing: .22em; font-weight: 500; color: var(--sage); margin-bottom: .2rem; }
+body.pg-contacto .form-group :is(input, select, textarea) {
+  border: 0; border-bottom: 1px solid color-mix(in srgb, var(--forest) 22%, var(--ivory)); border-radius: 0; background: transparent;
+  padding: .75rem 0 .7rem; min-height: 48px; font-family: var(--font-body); font-size: 1.0625rem !important; color: var(--forest);
+  transition: border-color .4s var(--ease-calm), box-shadow .4s var(--ease-calm);
+}
+body.pg-contacto .form-group select { appearance: none; -webkit-appearance: none; padding-right: 1.5rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--emerald) 50%), linear-gradient(135deg, var(--emerald) 50%, transparent 50%);
+  background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+body.pg-contacto .form-group textarea { min-height: 120px; resize: vertical; }
+body.pg-contacto .form-group :is(input, select, textarea)::placeholder { color: color-mix(in srgb, var(--ink) 40%, var(--ivory)); font-style: italic; }
+body.pg-contacto .form-group :is(input, select, textarea):focus { outline: none; border-bottom-color: var(--emerald); box-shadow: 0 1px 0 0 var(--emerald); }
+body.pg-contacto .form-group :is(input, select, textarea):focus-visible { outline: none; }
+body.pg-contacto #contactForm .btn-primary { margin-top: .6rem; padding-inline: 2.6rem; }
+body.pg-contacto :is(#dateNote, #paxNote) { font-size: .9rem !important; font-weight: 400 !important; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  body.pg-suites :is(#sete-saias, #canhao, #salgado) { grid-template-columns: 1fr 1fr; }
+  body.pg-exp .exp-detail-grid:not(.exp-feature), body.pg-exp .pg-pause + .section-sm .exp-detail-grid:is(:first-child, :nth-child(2)) { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  body.pg-suites :is(#sete-saias, #canhao, #salgado) { gap: 3rem; }
+  body.pg-exp .exp-feature .exp-detail-text, body.pg-suites #farol .text-col { column-gap: 3rem; }
+  body.pg-contacto .contact-grid { grid-template-columns: 1fr; max-width: 640px; gap: 4.5rem; }
+}
+
+/* ---------- Telemóvel ---------- */
+@media (max-width: 768px) {
+  body.pg-suites .villa-row, body.pg-suites :is(#farol, #sete-saias, #canhao, #salgado) { grid-template-columns: 1fr; gap: 2.2rem; align-items: start; }
+  body.pg-suites .villa-row .img-col { order: 0 !important; }
+  body.pg-suites .villa-row .img-col img { aspect-ratio: 4 / 5 !important; }
+  body.pg-suites #farol .img-col img { aspect-ratio: 4 / 3 !important; }
+  body.pg-suites #farol .text-col { display: block; }
+  body.pg-exp .exp-detail-grid, body.pg-exp .exp-detail-grid:not(.exp-feature), body.pg-exp .pg-pause + .section-sm .exp-detail-grid:is(:first-child, :nth-child(2)) { grid-template-columns: 1fr; gap: 2.2rem; }
+  body.pg-exp .exp-detail-img, body.pg-exp .exp-detail-text { order: unset !important; }
+  body.pg-exp .exp-feature .exp-detail-text { display: block; }
+  body.pg-exp .exp-detail-img img { aspect-ratio: 4 / 5 !important; }
+  body.pg-exp .exp-feature .exp-detail-img img { aspect-ratio: auto !important; height: 72svh; max-height: 640px; }
+  .exp-more-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  body[class*="pg-"] .villa-row { margin-bottom: 5.5rem !important; }
+  body[class*="pg-"] .exp-detail-grid { margin-bottom: 5.5rem; }
+  /* fotografias de margem a margem no telemóvel */
+  body.pg-suites .villa-row .img-col, body.pg-exp .exp-detail-img { margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4rem)); }
+  body.pg-suites .villa-row .img-col img, body.pg-exp .exp-detail-img img { border-radius: 0 !important; }
+  body.pg-exp .exp-feature .exp-detail-img { width: auto; margin-left: calc(-1 * clamp(1.25rem, 5vw, 4rem)); }
+  body.pg-suites .villa-row .text-col > div { gap: .4rem 1.4rem !important; }
+  body.pg-suites #roomGrid { grid-template-columns: 1fr !important; }
+  .pg-pause-img img { height: 64svh; max-height: 560px; }
+  .exp-more-list li { grid-template-columns: 2.4rem 1fr; padding: 1.8rem 0 2rem; }
+  body.pg-contacto .page-hero + .section { padding-block: 4.5rem 6rem; }
+  body.pg-contacto .form-row { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  body.pg-contacto .form-row:first-of-type, body.pg-contacto .form-row:last-of-type { grid-template-columns: 1fr; gap: 0; }
+  body.pg-contacto .form-group { margin-bottom: 2rem; }
+  body.pg-contacto #contactForm .btn-primary { width: 100%; }
+  body.pg-suites .compare-table :is(th, td) { padding: .9rem .7rem; }
+}
+@media (max-width: 380px) {
+  body.pg-contacto .form-row { grid-template-columns: 1fr; gap: 0; }
+}
