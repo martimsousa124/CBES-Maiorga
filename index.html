@@ -3,351 +3,441 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Centro de Bem-Estar Social de Maiorga - Instituição ao serviço da comunidade desde 1972">
-    <meta name="theme-color" content="#1a3a52">
+    <meta name="description" content="Conheça o Centro de Bem-Estar Social de Maiorga, IPSS fundada em 1972, e as suas respostas sociais nas áreas da infância, terceira idade e comunidade.">
+    <meta name="theme-color" content="#04569F">
     
-    <title>CBES Maiorga - Centro de Bem-Estar Social</title>
+    <title>CBES Maiorga | Centro de Bem-Estar Social de Maiorga</title>
     
-    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
     <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/theme.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- HEADER / NAVEGAÇÃO -->
-    <header class="header">
-        <div class="container">
-            <div class="header__content">
-                <div class="logo">
-                    <img src="./images/logo.svg" alt="CBES Maiorga">
-                    <span>CBES Maiorga</span>
-                </div>
-                
-                <nav class="nav">
-                    <button class="nav__toggle" aria-label="Menu" aria-expanded="false">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                    
-                    <ul class="nav__menu">
-                        <li><a href="#home" class="nav__link">Inicial</a></li>
-                        <li><a href="#sobre" class="nav__link">Sobre Nós</a></li>
-                        <li><a href="#valencias" class="nav__link">Valências</a></li>
-                        <li><a href="#documentos" class="nav__link">Transparência</a></li>
-                        <li><a href="#contacto" class="nav__link">Contactos</a></li>
-                    </ul>
-                </nav>
+    <header class="header" id="header">
+        <div class="header__container">
+            <div class="header__logo">
+                <img src="./assets/images/logo.svg" alt="Logo CBES Maiorga" class="logo-img">
+                <span class="logo-text">CBES Maiorga</span>
             </div>
+            
+            <nav class="header__nav">
+                <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav__menu" id="navMenu">
+                    <li><a href="#inicio" class="nav__link">Início</a></li>
+                    <li><a href="#instituicao" class="nav__link">Instituição</a></li>
+                    <li><a href="#historia" class="nav__link">História</a></li>
+                    <li><a href="#respostas" class="nav__link">Respostas Sociais</a></li>
+                    <li><a href="#documentacao" class="nav__link">Documentação</a></li>
+                    <li><a href="#contactos" class="nav__link">Contactos</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#contactos" class="header__cta">Contacte-nos</a>
         </div>
     </header>
 
-    <!-- 1. HERO SECTION -->
-    <section id="home" class="hero">
+    <!-- SECÇÃO 1: HERO / APRESENTAÇÃO PRINCIPAL -->
+    <section id="inicio" class="hero">
         <div class="container">
-            <div class="hero__content">
-                <div class="hero__text">
-                    <span class="eyebrow">Centro de Bem-Estar Social de Maiorga</span>
-                    <h1>Cuidamos de pessoas.<br><span class="highlight">Construímos comunidade.</span></h1>
-                    <p class="lead">Uma instituição ao serviço das pessoas e das famílias da nossa comunidade desde 1972.</p>
-                    <div class="hero__actions">
-                        <a href="#sobre" class="btn btn--primary">Conhecer a instituição</a>
-                        <a href="#valencias" class="btn btn--secondary">Ver valências</a>
+            <div class="hero__wrapper">
+                <div class="hero__content">
+                    <div class="hero__text">
+                        <h1 class="hero__title">Cuidamos de pessoas.<br><span class="highlight">Construímos comunidade.</span></h1>
+                        <p class="hero__subtitle">Há mais de cinco décadas a acompanhar gerações e a contribuir para o bem-estar da comunidade de Maiorga.</p>
+                        
+                        <div class="hero__actions">
+                            <a href="#instituicao" class="btn btn--primary">Conheça a instituição</a>
+                            <a href="#respostas" class="btn btn--secondary">As nossas respostas sociais</a>
+                        </div>
+                    </div>
+                    <div class="hero__visual">
+                        <div class="hero__image">
+                            <img src="./assets/images/hero-community.jpg.svg" alt="Comunidade do CBES Maiorga">
+                        </div>
+                        <div class="hero__badge">
+                            <span class="badge__year">1972</span>
+                            <span class="badge__text">Fundação</span>
+                        </div>
                     </div>
                 </div>
-                <div class="hero__image">
-                    <div class="hero__badge">
-                        <strong>Desde</strong>
-                        <span>1972</span>
-                    </div>
-                </div>
+                
+                <div class="hero__accent"></div>
             </div>
         </div>
     </section>
 
-    <!-- 2. SOBRE NÓS -->
-    <section id="sobre" class="about">
+    <!-- SECÇÃO 2: APRESENTAÇÃO DA INSTITUIÇÃO -->
+    <section id="instituicao" class="about">
         <div class="container">
-            <div class="section__header">
-                <span class="eyebrow">Quem Somos</span>
-                <h2>Sobre Nós</h2>
-            </div>
-
-            <div class="about__content">
-                <div class="about__text">
-                    <h3>A Nossa História</h3>
-                    <p>O Centro de Bem-Estar Social de Maiorga é uma Instituição Particular de Solidariedade Social (IPSS) que há mais de cinco décadas está ao serviço das pessoas e da comunidade de Maiorga.</p>
-                    <p>Nascida da vontade de um grupo de pessoas comprometidas em melhorar a qualidade de vida na comunidade, a nossa instituição evoluiu para responder às necessidades emergentes da população, oferecendo serviços de qualidade e com humanidade.</p>
+            <div class="about__wrapper">
+                <div class="about__image">
+                    <img src="./assets/images/institution.jpg.svg" alt="Centro de Bem-Estar Social de Maiorga">
+                </div>
+                
+                <div class="about__content">
+                    <div class="about__header">
+                        <span class="section__label">Quem Somos</span>
+                        <h2>Uma instituição com passado, presente e futuro.</h2>
+                    </div>
                     
-                    <h3 class="mt-4">Órgãos Sociais</h3>
-                    <div class="governance">
-                        <div class="gov-item">
-                            <h4>Assembleia Geral</h4>
-                            <p>Órgão soberano que aprova as linhas estratégicas e políticas da instituição.</p>
-                        </div>
-                        <div class="gov-item">
-                            <h4>Direção</h4>
-                            <p>Responsável pela gestão executiva e implementação das decisões estratégicas.</p>
-                        </div>
-                        <div class="gov-item">
-                            <h4>Conselho Fiscal</h4>
-                            <p>Órgão de fiscalização e garantidor da conformidade das operações.</p>
-                        </div>
+                    <div class="about__text">
+                        <p>O Centro de Bem-Estar Social de Maiorga é uma Instituição Particular de Solidariedade Social fundada em 1972, por iniciativa de um grupo de Maiorguenses que, com o apoio da população, procurou contribuir para a melhoria da vida social da comunidade.</p>
+                        
+                        <p>Desde então, o CBES tem desenvolvido a sua intervenção nas áreas da infância, terceira idade e apoio à comunidade, procurando responder às necessidades das pessoas e famílias.</p>
                     </div>
-                </div>
-
-                <div class="about__sidebar">
-                    <div class="stats">
-                        <div class="stat">
-                            <span class="stat__number">50+</span>
-                            <span class="stat__label">Anos de serviço</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat__number">+1000</span>
-                            <span class="stat__label">Pessoas apoiadas</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat__number">5+</span>
-                            <span class="stat__label">Valências</span>
-                        </div>
-                    </div>
-
-                    <div class="mission">
-                        <h4>A Nossa Missão</h4>
-                        <p>Promover o bem-estar e a qualidade de vida das pessoas e famílias, através de respostas sociais adequadas, respeitando a dignidade e autonomia de cada pessoa.</p>
+                    
+                    <div class="about__accent">
+                        <svg class="accent__checkered" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="30" height="30" fill="#04569F"/>
+                            <rect x="30" y="30" width="30" height="30" fill="#04569F"/>
+                            <rect x="30" width="30" height="30" fill="#F9D802"/>
+                            <rect y="30" width="30" height="30" fill="#F9D802"/>
+                        </svg>
+                        <span class="accent__year">1972</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. VALÊNCIAS / RESPOSTAS SOCIAIS -->
-    <section id="valencias" class="services">
+    <!-- SECÇÃO 3: RESPOSTAS SOCIAIS -->
+    <section id="respostas" class="services">
         <div class="container">
             <div class="section__header">
-                <span class="eyebrow">O que oferecemos</span>
-                <h2>Respostas Sociais</h2>
+                <span class="section__label">O que fazemos</span>
+                <h2>Respostas que acompanham diferentes gerações.</h2>
+                <p class="section__intro">O CBES desenvolve a sua intervenção social através de diferentes respostas, procurando promover o bem-estar e melhorar as condições de vida da comunidade.</p>
             </div>
-
+            
             <div class="services__grid">
-                <article class="service-card">
-                    <div class="service-card__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
+                <!-- Creche -->
+                <article class="service-card service-card--1">
+                    <div class="service__header">
+                        <h3>Creche</h3>
                     </div>
-                    <h3>Centro de Dia</h3>
-                    <p>Oferecemos um espaço seguro e acolhedor para idosos, com atividades recreativas, culturais e de bem-estar. Inclui refeições e acompanhamento personalizado.</p>
+                    <div class="service__image">
+                        <img src="./assets/images/service-creche.jpg.svg" alt="Serviço de Creche">
+                    </div>
+                    <div class="service__stats">
+                        <div class="stat">
+                            <span class="stat__label">Utentes médios</span>
+                            <span class="stat__value">45</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__label">Com acordo SS</span>
+                            <span class="stat__value">34</span>
+                        </div>
+                    </div>
                 </article>
-
-                <article class="service-card">
-                    <div class="service-card__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
-                            <path d="M12 6v6l4 2"></path>
-                        </svg>
+                
+                <!-- Jardim de Infância -->
+                <article class="service-card service-card--2">
+                    <div class="service__header">
+                        <h3>Jardim de Infância</h3>
                     </div>
-                    <h3>Apoio Domiciliário</h3>
-                    <p>Serviço de acompanhamento e cuidados no domicílio, incluindo higiene pessoal, limpeza, confeção de refeições e apoio psicossocial.</p>
+                    <div class="service__image">
+                        <img src="./assets/images/service-kindergarten.jpg.svg" alt="Serviço de Jardim de Infância">
+                    </div>
+                    <div class="service__stats">
+                        <div class="stat">
+                            <span class="stat__label">Utentes médios</span>
+                            <span class="stat__value">35</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__label">Com acordo SS</span>
+                            <span class="stat__value">45</span>
+                        </div>
+                    </div>
                 </article>
-
-                <article class="service-card">
-                    <div class="service-card__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                        </svg>
+                
+                <!-- CATL -->
+                <article class="service-card service-card--3">
+                    <div class="service__header">
+                        <h3>Centro de Atividades de Tempos Livres</h3>
                     </div>
-                    <h3>Estrutura Residencial</h3>
-                    <p>Alojamento permanente ou temporário para pessoas idosas, com cuidados de saúde, alimentação, limpeza e atividades de enriquecimento.</p>
+                    <div class="service__image">
+                        <img src="./assets/images/service-catl.jpg.svg" alt="Serviço CATL">
+                    </div>
+                    <div class="service__stats">
+                        <div class="stat">
+                            <span class="stat__label">Utentes médios</span>
+                            <span class="stat__value">23</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__label">Com acordo SS</span>
+                            <span class="stat__value">31</span>
+                        </div>
+                    </div>
                 </article>
-
-                <article class="service-card">
-                    <div class="service-card__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 20h10"></path>
-                        </svg>
+                
+                <!-- Apoio Domiciliário -->
+                <article class="service-card service-card--4">
+                    <div class="service__header">
+                        <h3>Serviço de Apoio Domiciliário</h3>
                     </div>
-                    <h3>Creche e Pré-Escolar</h3>
-                    <p>Educação e cuidados para crianças, com programas de desenvolvimento cognitivo, motor e social adaptados a cada idade.</p>
-                </article>
-
-                <article class="service-card">
-                    <div class="service-card__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="1"></circle>
-                            <circle cx="19" cy="12" r="1"></circle>
-                            <circle cx="5" cy="12" r="1"></circle>
-                        </svg>
+                    <div class="service__image">
+                        <img src="./assets/images/service-homecare.jpg.svg" alt="Serviço de Apoio Domiciliário">
                     </div>
-                    <h3>Acompanhamento Social</h3>
-                    <p>Apoio psicossocial, mediação familiar, gestão de recursos e orientação para recursos comunitários.</p>
-                </article>
-
-                <article class="service-card">
-                    <div class="service-card__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
-                            <path d="M12 6v6h4"></path>
-                        </svg>
+                    <div class="service__stats">
+                        <div class="stat">
+                            <span class="stat__label">Utentes médios</span>
+                            <span class="stat__value">35</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__label">Com acordo SS</span>
+                            <span class="stat__value">63</span>
+                        </div>
                     </div>
-                    <h3>Programas Comunitários</h3>
-                    <p>Atividades comunitárias, workshops e eventos que promovem a inclusão social e bem-estar de toda a comunidade.</p>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- 4. TRANSPARÊNCIA / DOCUMENTOS -->
-    <section id="documentos" class="transparency">
+    <!-- SECÇÃO 4: HISTÓRIA -->
+    <section id="historia" class="timeline">
         <div class="container">
             <div class="section__header">
-                <span class="eyebrow">Transparência</span>
-                <h2>Documentos Institucionais</h2>
-                <p class="subtitle">Estatutos, relatórios e contas, orçamentos, planos de atividades e regulamentos disponíveis para consulta.</p>
+                <h2>Uma história construída pela comunidade.</h2>
             </div>
+            
+            <div class="timeline__wrapper">
+                <div class="timeline__track"></div>
+                
+                <div class="timeline__items">
+                    <div class="timeline__item">
+                        <div class="timeline__marker">
+                            <span class="marker__year">1972</span>
+                        </div>
+                        <div class="timeline__content">
+                            <h3>Fundação do CBES</h3>
+                            <p>Criação da instituição por iniciativa de Maiorguenses comprometidos com o bem-estar social.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline__item">
+                        <div class="timeline__marker">
+                            <span class="marker__period">1977–1981</span>
+                        </div>
+                        <div class="timeline__content">
+                            <h3>Construção do edifício principal</h3>
+                            <p>Edificação das instalações que hoje servem de sede à instituição.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline__item">
+                        <div class="timeline__marker">
+                            <span class="marker__year">1981</span>
+                        </div>
+                        <div class="timeline__content">
+                            <h3>Inauguração das primeiras respostas</h3>
+                            <p>Abertura dos primeiros serviços sociais ao público.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline__item">
+                        <div class="timeline__marker">
+                            <span class="marker__period">Década 1990</span>
+                        </div>
+                        <div class="timeline__content">
+                            <h3>Expansão das instalações</h3>
+                            <p>Construção de garagem junto à entrada principal para melhor servir a comunidade.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline__item">
+                        <div class="timeline__marker">
+                            <span class="marker__label">Posteriormente</span>
+                        </div>
+                        <div class="timeline__content">
+                            <h3>Aquisição de filial</h3>
+                            <p>Abertura de novo espaço para desenvolver o Serviço de Apoio Domiciliário.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <div class="transparency__content">
-                <div class="doc-categories">
-                    <h3>Categorias de Documentos</h3>
-                    <ul class="doc-filter">
-                        <li><button class="filter-btn active" data-filter="all">Todos</button></li>
-                        <li><button class="filter-btn" data-filter="estatutos">Estatutos</button></li>
-                        <li><button class="filter-btn" data-filter="relatorios">Relatórios e Contas</button></li>
-                        <li><button class="filter-btn" data-filter="orcamentos">Orçamentos</button></li>
-                        <li><button class="filter-btn" data-filter="regulamentos">Regulamentos</button></li>
+    <!-- SECÇÃO 5: MAIORGA E A COMUNIDADE -->
+    <section id="comunidade" class="community">
+        <div class="container">
+            <div class="community__wrapper">
+                <div class="community__content">
+                    <div class="section__header">
+                        <h2>Uma instituição enraizada na comunidade.</h2>
+                    </div>
+                    
+                    <div class="community__text">
+                        <p>Na Maiorga, uma freguesia com uma identidade cultural e histórica própria, o CBES assume um papel importante na dinamização social e no apoio à população local.</p>
+                        
+                        <p>Desde a sua fundação, a instituição tem procurado acompanhar as transformações da comunidade, adaptando a sua intervenção às necessidades das diferentes gerações.</p>
+                    </div>
+                </div>
+                
+                <div class="community__image">
+                    <img src="./assets/images/maiorga-village.jpg.svg" alt="Maiorga - Freguesia com identidade histórica">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO 6: DOCUMENTAÇÃO E TRANSPARÊNCIA -->
+    <section id="documentacao" class="documentation">
+        <div class="container">
+            <div class="section__header">
+                <h2>Transparência e responsabilidade.</h2>
+                <p class="section__intro">Consulte a documentação institucional do CBES Maiorga e acompanhe a sua atividade.</p>
+            </div>
+            
+            <div class="docs__grid">
+                <div class="doc-category">
+                    <h3>Estatutos</h3>
+                    <p class="doc__placeholder">Documentação a disponibilizar em breve</p>
+                </div>
+                
+                <div class="doc-category">
+                    <h3>Relatórios e Contas</h3>
+                    <p class="doc__placeholder">Documentação a disponibilizar em breve</p>
+                </div>
+                
+                <div class="doc-category">
+                    <h3>Orçamentos</h3>
+                    <p class="doc__placeholder">Documentação a disponibilizar em breve</p>
+                </div>
+                
+                <div class="doc-category">
+                    <h3>Planos de Atividades</h3>
+                    <p class="doc__placeholder">Documentação a disponibilizar em breve</p>
+                </div>
+                
+                <div class="doc-category">
+                    <h3>Regulamentos</h3>
+                    <p class="doc__placeholder">Documentação a disponibilizar em breve</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO 7: ÓRGÃOS SOCIAIS -->
+    <section id="orgaos" class="governance">
+        <div class="container">
+            <div class="section__header">
+                <h2>Órgãos sociais</h2>
+                <p class="governance__period">Quadriénio 2024–2027</p>
+            </div>
+            
+            <div class="governance__grid">
+                <div class="governance__body">
+                    <h3>Assembleia Geral</h3>
+                    <ul class="members__list">
+                        <li>
+                            <span class="member__role">Presidente</span>
+                            <span class="member__name">Maria Rosa Baptista Sousa Domingues</span>
+                        </li>
+                        <li>
+                            <span class="member__role">1.º Secretário</span>
+                            <span class="member__name">José Miguel Tavares Gregório</span>
+                        </li>
+                        <li>
+                            <span class="member__role">2.º Secretário</span>
+                            <span class="member__name">António Eduardo Tavares Martins</span>
+                        </li>
                     </ul>
                 </div>
-
-                <div class="doc-list" id="docList">
-                    <!-- Documentos serão carregados aqui via JavaScript -->
-                    <div class="doc-item" data-category="estatutos">
-                        <div class="doc-item__icon">📄</div>
-                        <div class="doc-item__content">
-                            <h4>Estatutos da Instituição</h4>
-                            <p class="doc-item__meta">Versão 2023 | PDF</p>
-                        </div>
-                        <a href="#" class="btn btn--small">Download</a>
-                    </div>
-
-                    <div class="doc-item" data-category="relatorios">
-                        <div class="doc-item__icon">📊</div>
-                        <div class="doc-item__content">
-                            <h4>Relatório e Contas 2024</h4>
-                            <p class="doc-item__meta">Auditado | PDF</p>
-                        </div>
-                        <a href="#" class="btn btn--small">Download</a>
-                    </div>
-
-                    <div class="doc-item" data-category="orcamentos">
-                        <div class="doc-item__icon">💰</div>
-                        <div class="doc-item__content">
-                            <h4>Orçamento 2024</h4>
-                            <p class="doc-item__meta">Aprovado | PDF</p>
-                        </div>
-                        <a href="#" class="btn btn--small">Download</a>
-                    </div>
-
-                    <div class="doc-item" data-category="regulamentos">
-                        <div class="doc-item__icon">📋</div>
-                        <div class="doc-item__content">
-                            <h4>Regulamento Interno</h4>
-                            <p class="doc-item__meta">Versão 2023 | PDF</p>
-                        </div>
-                        <a href="#" class="btn btn--small">Download</a>
-                    </div>
-
-                    <div class="doc-item" data-category="regulamentos">
-                        <div class="doc-item__icon">📋</div>
-                        <div class="doc-item__content">
-                            <h4>Plano de Atividades 2024</h4>
-                            <p class="doc-item__meta">Vigente | PDF</p>
-                        </div>
-                        <a href="#" class="btn btn--small">Download</a>
-                    </div>
-
-                    <div class="doc-item" data-category="regulamentos">
-                        <div class="doc-item__icon">📋</div>
-                        <div class="doc-item__content">
-                            <h4>Código de Conduta</h4>
-                            <p class="doc-item__meta">Versão 2023 | PDF</p>
-                        </div>
-                        <a href="#" class="btn btn--small">Download</a>
-                    </div>
+                
+                <div class="governance__body">
+                    <h3>Direção</h3>
+                    <ul class="members__list">
+                        <li>
+                            <span class="member__role">Presidente</span>
+                            <span class="member__name">Aníbal António de Almeida Ricardo</span>
+                        </li>
+                        <li>
+                            <span class="member__role">Secretário</span>
+                            <span class="member__name">Eduardo Coelho Ramos</span>
+                        </li>
+                        <li>
+                            <span class="member__role">Tesoureiro</span>
+                            <span class="member__name">Vítor Manuel de Sousa Matias</span>
+                        </li>
+                    </ul>
                 </div>
-            </div>
-
-            <div class="transparency__info">
-                <p><strong>Acesso à Informação:</strong> Todos os documentos estão acessíveis para consulta e download. Se não encontrar o documento que procura, <a href="#contacto">contacte-nos</a> para mais informações.</p>
+                
+                <div class="governance__body">
+                    <h3>Conselho Fiscal</h3>
+                    <ul class="members__list">
+                        <li>
+                            <span class="member__role">Presidente</span>
+                            <span class="member__name">Paulo Jorge da Silva Correia</span>
+                        </li>
+                        <li>
+                            <span class="member__role">Vogal</span>
+                            <span class="member__name">Mário da Silva Lopes</span>
+                        </li>
+                        <li>
+                            <span class="member__role">Vogal</span>
+                            <span class="member__name">—</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. CONTACTOS -->
-    <section id="contacto" class="contact">
+    <!-- SECÇÃO 8: CONTACTOS -->
+    <section id="contactos" class="contact">
         <div class="container">
             <div class="section__header">
-                <span class="eyebrow">Fale Conosco</span>
-                <h2>Contactos</h2>
-                <p class="subtitle">Estamos aqui para responder às suas questões e necessidades.</p>
+                <h2>Estamos aqui para si.</h2>
+                <p class="section__intro">Entre em contacto connosco para obter mais informações sobre a instituição e as suas respostas sociais.</p>
             </div>
-
-            <div class="contact__content">
+            
+            <div class="contact__wrapper">
                 <div class="contact__info">
-                    <div class="contact-card">
-                        <h3>Morada</h3>
-                        <p>Rua Principal, 123<br>Maiorga, Portugal</p>
+                    <div class="contact__location">
+                        <h3>Sede</h3>
+                        <p class="location__address">
+                            Rua da Ribeira, n.º 10<br>
+                            2460-568 Maiorga
+                        </p>
                     </div>
-
-                    <div class="contact-card">
-                        <h3>Telefone</h3>
-                        <p><a href="tel:+351231234567">(+351) 231 234 567</a></p>
-                        <p class="small">Seg-Sex: 9h-18h</p>
-                    </div>
-
-                    <div class="contact-card">
-                        <h3>Email</h3>
-                        <p><a href="mailto:info@cbesmaiorga.pt">info@cbesmaiorga.pt</a></p>
-                    </div>
-
-                    <div class="contact-card">
-                        <h3>Horário de Funcionamento</h3>
-                        <ul class="hours">
-                            <li><span>Segunda a Sexta:</span> 09:00 - 18:00</li>
-                            <li><span>Sábado:</span> 09:00 - 13:00</li>
-                            <li><span>Domingo:</span> Encerrado</li>
-                        </ul>
+                    
+                    <div class="contact__location">
+                        <h3>Filial</h3>
+                        <p class="location__address">
+                            Rua Professor Bernardo de Almeida, n.º 57<br>
+                            Maiorga
+                        </p>
                     </div>
                 </div>
-
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Nome *</label>
-                        <input type="text" id="name" name="name" required>
+                
+                <div class="contact__details">
+                    <div class="contact__group">
+                        <span class="group__label">Email</span>
+                        <a href="mailto:cbes.maiorga@gmail.com" class="contact__link">cbes.maiorga@gmail.com</a>
                     </div>
-
-                    <div class="form-group">
-                        <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" required>
+                    
+                    <div class="contact__group">
+                        <span class="group__label">Telefones</span>
+                        <a href="tel:+351262581275" class="contact__link">+351 262 581 275</a>
+                        <a href="tel:+351262507047" class="contact__link">+351 262 507 047</a>
                     </div>
-
-                    <div class="form-group">
-                        <label for="phone">Telefone</label>
-                        <input type="tel" id="phone" name="phone">
+                    
+                    <div class="contact__group">
+                        <span class="group__label">Website</span>
+                        <a href="https://www.cbesmaiorga.pt" target="_blank" class="contact__link">www.cbesmaiorga.pt</a>
                     </div>
-
-                    <div class="form-group">
-                        <label for="subject">Assunto *</label>
-                        <input type="text" id="subject" name="subject" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Mensagem *</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn--primary">Enviar Mensagem</button>
-                </form>
+                </div>
             </div>
         </div>
     </section>
@@ -355,46 +445,41 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
-            <div class="footer__content">
-                <div class="footer__section">
-                    <h4>CBES Maiorga</h4>
-                    <p>Centro de Bem-Estar Social ao serviço da comunidade desde 1972.</p>
+            <div class="footer__top">
+                <div class="footer__branding">
+                    <img src="./assets/images/logo.svg" alt="Logo CBES Maiorga" class="footer__logo">
+                    <h2 class="footer__name">Centro de Bem-Estar Social de Maiorga</h2>
+                    <p class="footer__description">Instituição Particular de Solidariedade Social, fundada em 1972, ao serviço da comunidade de Maiorga.</p>
                 </div>
-
-                <div class="footer__section">
-                    <h4>Links Rápidos</h4>
+                
+                <nav class="footer__nav">
+                    <h3>Navegação rápida</h3>
                     <ul>
-                        <li><a href="#sobre">Sobre Nós</a></li>
-                        <li><a href="#valencias">Valências</a></li>
-                        <li><a href="#documentos">Documentos</a></li>
-                        <li><a href="#contacto">Contactos</a></li>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#instituicao">Instituição</a></li>
+                        <li><a href="#historia">História</a></li>
+                        <li><a href="#respostas">Respostas Sociais</a></li>
+                        <li><a href="#documentacao">Documentação</a></li>
+                        <li><a href="#contactos">Contactos</a></li>
                     </ul>
-                </div>
-
-                <div class="footer__section">
-                    <h4>Siga-nos</h4>
-                    <ul class="social-links">
-                        <li><a href="#" aria-label="Facebook">Facebook</a></li>
-                        <li><a href="#" aria-label="Instagram">Instagram</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer__section">
-                    <h4>Informação Legal</h4>
-                    <ul>
-                        <li><a href="#">Política de Privacidade</a></li>
-                        <li><a href="#">Aviso Legal</a></li>
-                        <li><a href="#">Cookies</a></li>
-                    </ul>
+                </nav>
+                
+                <div class="footer__contact">
+                    <h3>Contactos</h3>
+                    <p>
+                        <a href="tel:+351262581275">+351 262 581 275</a><br>
+                        <a href="tel:+351262507047">+351 262 507 047</a><br>
+                        <a href="mailto:cbes.maiorga@gmail.com">cbes.maiorga@gmail.com</a>
+                    </p>
                 </div>
             </div>
-
+            
             <div class="footer__bottom">
-                <p>&copy; 2024 Centro de Bem-Estar Social de Maiorga. Todos os direitos reservados.</p>
+                <p>&copy; <span id="year">2024</span> CBES Maiorga. Todos os direitos reservados. | Instituição Particular de Solidariedade Social (IPSS)</p>
             </div>
         </div>
     </footer>
 
-    <script src="./js/main.js"></script>
+    <script src="./js/script.js"></script>
 </body>
 </html>

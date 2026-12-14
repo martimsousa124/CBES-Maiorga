@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="grad6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#04569F;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#E7EDF3;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#grad6)"/>
+  <polygon points="200,40 340,160 60,160" fill="#04569F" opacity="0.2"/>
+  <rect x="120" y="160" width="160" height="100" fill="#F9D802" opacity="0.2"/>
+  <text x="200" y="260" font-family="Arial, sans-serif" font-size="18" fill="#04569F" text-anchor="middle" font-weight="bold">
+    Apoio Domiciliário
+  </text>
+</svg>
