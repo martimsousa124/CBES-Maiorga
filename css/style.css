@@ -140,6 +140,8 @@ a:hover {
     top: 0;
     z-index: 100;
     max-height: 80px;
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.95);
 }
 
 .header .container {
@@ -300,6 +302,13 @@ a:hover {
     display: block;
 }
 
+.hero-logo {
+    object-fit: contain !important;
+    padding: var(--spacing-xl);
+    background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+    border-radius: var(--radius-lg);
+}
+
 @media (max-width: 1024px) {
     .hero .container {
         grid-template-columns: 1fr;
@@ -380,9 +389,16 @@ a:hover {
 
 .about-item {
     padding: var(--spacing-xl);
-    background: var(--gray-50);
+    background: var(--white);
     border-radius: var(--radius-md);
     border: 1px solid var(--gray-200);
+    transition: all var(--transition-base);
+}
+
+.about-item:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px rgba(4, 86, 159, 0.08);
+    transform: translateY(-2px);
 }
 
 .about-item h3 {
@@ -390,16 +406,40 @@ a:hover {
     margin-bottom: var(--spacing-md);
 }
 
+.organs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--gray-300);
+}
+
+.organ-item {
+    padding: var(--spacing-md);
+}
+
+.organ-item h4 {
+    color: var(--primary);
+    margin-bottom: var(--spacing-sm);
+}
+
 .about-full {
     padding: var(--spacing-xl);
-    background: var(--gray-50);
+    background: var(--white);
     border-radius: var(--radius-md);
     border-left: 4px solid var(--primary);
+    border: 1px solid var(--gray-200);
+    border-left: 4px solid var(--primary);
+    transition: all var(--transition-base);
+}
+
+.about-full:hover {
+    box-shadow: 0 8px 24px rgba(4, 86, 159, 0.08);
 }
 
 /* SERVICES SECTION */
 .services {
-    background: var(--gray-50);
+    background: var(--white);
 }
 
 .services-grid {
@@ -434,11 +474,14 @@ a:hover {
 }
 
 /* DOCUMENTATION SECTION */
+.documentation {
+    background: var(--gray-50);
+}
 .docs-tabs {
     display: flex;
     gap: var(--spacing-md);
     margin-bottom: var(--spacing-2xl);
-    border-bottom: 2px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-300);
     overflow-x: auto;
 }
 
@@ -478,9 +521,15 @@ a:hover {
     align-items: center;
     justify-content: space-between;
     padding: var(--spacing-lg);
-    background: var(--gray-50);
+    background: var(--white);
     border-radius: var(--radius-md);
     border: 1px solid var(--gray-200);
+    transition: all var(--transition-base);
+}
+
+.doc-item:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 16px rgba(4, 86, 159, 0.1);
 }
 
 .doc-title {
@@ -504,7 +553,7 @@ a:hover {
 
 /* CONTACT SECTION */
 .contact {
-    background: var(--gray-50);
+    background: var(--white);
 }
 
 .contact-grid {
