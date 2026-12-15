@@ -184,6 +184,19 @@ a:hover {
     list-style: none;
     gap: var(--spacing-xl);
     flex-grow: 1;
+    align-items: center;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-xl);
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav li {
+    list-style: none;
 }
 
 .main-nav a {
@@ -193,6 +206,10 @@ a:hover {
     padding: 0.5rem 0;
     border-bottom: 2px solid transparent;
     transition: all var(--transition-base);
+    display: inline-block;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
 }
 
 .main-nav a:hover {
@@ -237,6 +254,11 @@ a:hover {
         background: var(--white);
         border-bottom: 1px solid var(--gray-100);
         padding: var(--spacing-lg);
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: var(--spacing-md);
     }
     
     .main-nav.active {
