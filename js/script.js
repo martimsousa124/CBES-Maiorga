@@ -1,96 +1,82 @@
-// ============================================================
-// CBES Maiorga — JavaScript Interactivo
-// Reconstrução Integral
-// ============================================================
+// CBES Maiorga - JavaScript Interativo
 
-// ============================================================
-// MENU MOBILE
-// ============================================================
+// Menu Móvel
+const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+const mainNav = document.querySelector('.main-nav');
 
-const navToggle = document.getElementById('navToggle');
-const navMenu = document.getElementById('navMenu');
+mobileMenuToggle.addEventListener('click', () => {
+    mainNav.classList.toggle('active');
+});
 
-if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        navToggle.setAttribute('aria-expanded', navMenu.classList.contains('active'));
+// Fechar menu ao clicar em um link
+document.querySelectorAll('.main-nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        mainNav.classList.remove('active');
     });
+});
 
-    // Fechar menu ao clicar num link
-    document.querySelectorAll('.nav__link').forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-            navToggle.setAttribute('aria-expanded', 'false');
-        });
-    });
+// Tabs de Documentação
+const tabButtons = document.querySelectorAll('.tab-button');
+const docTabs = document.querySelectorAll('.docs-tab');
 
-    // Fechar menu ao clicar fora
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.header__nav')) {
-            navMenu.classList.remove('active');
-            navToggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-}
-
-// ============================================================
-// HEADER STICKY BEHAVIOR
-// ============================================================
-
-const header = document.getElementById('header');
-let lastScrollTop = 0;
-
-if (header) {
-    window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
+tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const tabName = button.getAttribute('data-tab');
         
-        if (scrollTop > 10) {
-            header.style.boxShadow = '0 4px 12px rgba(38, 55, 70, 0.1)';
+        // Remove classe active de todos os botões e abas
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        docTabs.forEach(tab => tab.classList.remove('active'));
+        
+        // Adiciona classe active ao botão e aba clicados
+        button.classList.add('active');
+        document.getElementById(tabName).classList.add('active');
+    });
+});
+
+// Formulário de Contacto
+const contactForm = document.querySelector('.contact-form');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Obter dados do formulário
+        const formData = new FormData(contactForm);
+        const nome = contactForm.querySelector('input[type="text"]').value;
+        const email = contactForm.querySelector('input[type="email"]').value;
+        const assunto = contactForm.querySelectorAll('input[type="text"]')[1].value;
+        const mensagem = contactForm.querySelector('textarea').value;
+        
+        // Validação básica
+        if (nome && email && assunto && mensagem) {
+            // Aqui seria feito o envio do formulário
+            // Por enquanto, mostramos uma mensagem de sucesso
+            alert('Obrigado! A sua mensagem foi recebida. Entraremos em contacto em breve.');
+            contactForm.reset();
         } else {
-            header.style.boxShadow = 'none';
+            alert('Por favor, preencha todos os campos do formulário.');
         }
-        
-        lastScrollTop = scrollTop;
     });
 }
 
-// ============================================================
-// SMOOTH SCROLL PARA LINKS INTERNOS
-// ============================================================
-
+// Scroll suave para âncoras
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
-        
-        // Permitir links vazios (#) e comportamento padrão
-        if (href !== '#' && document.querySelector(href)) {
-            e.preventDefault();
-            
-            const element = document.querySelector(href);
-            const headerHeight = header ? header.offsetHeight : 0;
-            const elementPosition = element.offsetTop - headerHeight;
-            
-            window.scrollTo({
-                top: elementPosition,
-                behavior: 'smooth'
-            });
+        if (href !== '#') {
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
         }
     });
 });
 
-// ============================================================
-// ATUALIZAR ANO NO FOOTER
-// ============================================================
-
-const yearElement = document.getElementById('year');
-if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-}
-
-// ============================================================
-// INTERSECTION OBSERVER PARA ANIMAÇÕES DE ENTRADA
-// ============================================================
-
+// Adicionar classe de animação ao fazer scroll
 const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
@@ -105,79 +91,36 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// Animar elementos ao entrar no viewport
-document.querySelectorAll('section').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(20px)';
-    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(section);
+// Animar elementos ao scroll
+document.querySelectorAll('.service-card, .about-item, .doc-item').forEach(element => {
+    element.style.opacity = '0';
+    element.style.transform = 'translateY(20px)';
+    element.style.transition = 'opacity 0.6s ease-in-out, transform 0.6s ease-in-out';
+    observer.observe(element);
 });
 
-// ============================================================
-// NAVEGAÇÃO ATIVA (HIGHLIGHT CURRENT SECTION)
-// ============================================================
-
-const navLinks = document.querySelectorAll('.nav__link');
-const sections = document.querySelectorAll('section[id]');
+// Header sticky com sombra dinâmica
+const header = document.querySelector('.header');
+let lastScrollY = 0;
 
 window.addEventListener('scroll', () => {
-    let current = '';
+    const scrollY = window.scrollY;
     
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        const headerHeight = header ? header.offsetHeight : 0;
-        
-        if (window.scrollY >= sectionTop - headerHeight - 100) {
-            current = section.getAttribute('id');
-        }
-    });
+    // Adicionar ou remover sombra conforme o scroll
+    if (scrollY > 10) {
+        header.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
+    } else {
+        header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+    }
     
-    navLinks.forEach(link => {
-        link.style.color = '';
-        if (link.getAttribute('href') === `#${current}`) {
-            link.style.color = 'var(--secondary)';
-        }
-    });
+    lastScrollY = scrollY;
 });
 
-// ============================================================
-// LAZY LOADING PARA IMAGENS
-// ============================================================
+// Fechar menu móvel ao clicar fora
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.header')) {
+        mainNav.classList.remove('active');
+    }
+});
 
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                if (img.dataset.src) {
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                }
-                observer.unobserve(img);
-            }
-        });
-    });
-    
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
-    });
-}
-
-// ============================================================
-// UTILITY: Respeitando preferência de redução de movimento
-// ============================================================
-
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-if (prefersReducedMotion) {
-    document.documentElement.style.scrollBehavior = 'auto';
-}
-
-// ============================================================
-// CONSOLE - Bem-vindo
-// ============================================================
-
-console.log('%c🏢 CBES Maiorga', 'font-size: 20px; font-weight: bold; color: #04569F;');
-console.log('%cCentro de Bem-Estar Social de Maiorga — Fundado em 1972', 'font-size: 12px; color: #8A95A3;');
-console.log('%cUm website institucional moderno e responsivo', 'font-size: 11px; color: #8A95A3;');
+console.log('✅ CBES Maiorga - Website interativo carregado com sucesso!');
