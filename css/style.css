@@ -291,6 +291,7 @@ a:hover {
     padding: var(--spacing-4xl) 0;
     background: var(--white);
     overflow: hidden;
+    scroll-margin-top: 150px;
 }
 
 .hero .container {
@@ -400,6 +401,7 @@ a:hover {
 .documentation,
 .contact {
     padding: var(--spacing-4xl) 0;
+    scroll-margin-top: 150px;
 }
 
 .section-header {
