@@ -543,3 +543,246 @@ a:hover {
 .section-header h2 {
     color: var(--color-primary);
 }
+
+/* TÉCNICAS AVANÇADAS CSS v4.0 */
+
+/* GLASSMORPHISM MODERADO */
+@supports (backdrop-filter: blur(8px)) {
+    .header {
+        backdrop-filter: blur(8px) saturate(1.2);
+        background: rgba(255, 255, 255, 0.95);
+    }
+}
+
+/* GRADIENTES COM RADIAL */
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(249, 216, 2, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* CONTAINER QUERIES PARA COMPONENTES ADAPTATIVOS */
+@supports (container-type: inline-size) {
+    .service-card {
+        container-type: inline-size;
+    }
+    
+    @container (max-width: 400px) {
+        .service-card {
+            padding: 1.5rem 1rem;
+            gap: 0.75rem;
+        }
+        
+        .service-icon {
+            font-size: 2rem;
+        }
+    }
+}
+
+/* ESTADOS COM :HAS() */
+@supports selector(:has(+ input:checked)) {
+    .tab-button:has(+ .tab-content:target) {
+        border-bottom-color: var(--color-accent);
+    }
+}
+
+/* ANIMAÇÕES COM STARTING-STYLE */
+@supports (animation-timeline: view()) {
+    .service-card {
+        animation: slideUp 0.6s ease-out forwards;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* BORDER GRADIENTS */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+/* MIX-BLEND-MODE PARA IMAGENS */
+img[data-blend="multiply"] {
+    mix-blend-mode: multiply;
+}
+
+/* CLIP-PATH REVEAL */
+@supports (clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%)) {
+    .hero {
+        clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+    }
+}
+
+/* SCROLL SNAP */
+@supports (scroll-snap-type: x mandatory) {
+    .docs-tabs {
+        scroll-snap-type: x mandatory;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .tab-button {
+        scroll-snap-align: start;
+    }
+}
+
+/* CONTENT VISIBILITY PARA PERFORMANCE */
+.service-card, .about-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 400px;
+}
+
+/* MASK IMAGE PARA DESVANECIMENTO */
+@supports (mask-image: linear-gradient(to right, transparent, black)) {
+    .services-grid > :last-child {
+        mask-image: linear-gradient(to right, black, black 90%, transparent);
+        -webkit-mask-image: linear-gradient(to right, black, black 90%, transparent);
+    }
+}
+
+/* DYNAMIC VIEWPORT UNITS */
+@supports (height: 100dvh) {
+    .hero {
+        min-height: 100dvh;
+    }
+}
+
+/* ESPAÇAMENTOS RESPONSIVE COM ASPECT-RATIO */
+.about-item {
+    aspect-ratio: auto;
+}
+
+.service-card {
+    aspect-ratio: auto;
+}
+
+/* TIPOGRAFIA COM TEXT-WRAP */
+h1, h2, h3 {
+    text-wrap: pretty;
+}
+
+p {
+    text-wrap: balance;
+}
+
+/* CORES COM COLOR-MIX */
+@supports (color: color-mix(in srgb, red, blue)) {
+    .btn-primary {
+        background: color-mix(in srgb, var(--color-primary) 100%, var(--color-primary-dark) 0%);
+    }
+    
+    .btn-primary:hover {
+        background: color-mix(in srgb, var(--color-primary) 70%, var(--color-primary-dark) 30%);
+    }
+}
+
+/* LIGHT-DARK FUNCTION PARA MODO ESCURO */
+@supports (background: light-dark(white, black)) {
+    body {
+        background: light-dark(var(--color-white), var(--color-gray-900));
+        color: light-dark(var(--color-gray-800), var(--color-gray-100));
+    }
+    
+    .service-card {
+        background: light-dark(var(--color-white), var(--color-gray-800));
+        border-color: light-dark(rgba(4, 86, 159, 0.08), rgba(255, 255, 255, 0.08));
+    }
+}
+
+/* AMBIENT LIGHT EFFECTS */
+.service-card {
+    position: relative;
+}
+
+.service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(249, 216, 2, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    border-radius: var(--radius-lg);
+}
+
+/* INNER SHADOW */
+.btn {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-sm);
+}
+
+/* FOCUS VISIBLE COM OUTLINE */
+*:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px dashed var(--color-primary);
+    outline-offset: 4px;
+}
+
+/* PREFERS REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* PRINT STYLES */
+@media print {
+    .header, .footer, .mobile-menu-toggle, .hero-buttons {
+        display: none;
+    }
+    
+    body {
+        line-height: 1.6;
+        color: #000;
+    }
+}
+
+/* CUSTOM PROPERTIES DINÂMICAS COM @property */
+@supports (@property --color-gradient) {
+    @property --color-gradient {
+        syntax: '<color>';
+        initial-value: var(--color-primary);
+        inherits: false;
+    }
+    
+    .service-card {
+        --color-gradient: var(--color-primary);
+    }
+    
+    .service-card:hover {
+        --color-gradient: var(--color-accent);
+        transition: --color-gradient var(--transition-base);
+    }
+}
