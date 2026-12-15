@@ -3,21 +3,21 @@
    ============================================ */
 
 :root {
-    /* Cores Primárias */
-    --color-primary: #2d5a7b;
-    --color-primary-dark: #1e3f54;
-    --color-primary-light: #4a7ba7;
+    /* Cores Institucionais CBES Maiorga */
+    --color-primary: #04569F;
+    --color-primary-dark: #263746;
+    --color-primary-light: #E7EDF3;
     
     /* Cores Secundárias */
-    --color-accent: #e8872b;
-    --color-accent-light: #f5a844;
+    --color-accent: #F9D802;
+    --color-accent-dark: #E6C200;
     
     /* Cores Neutras */
-    --color-white: #ffffff;
-    --color-light-gray: #f8f9fa;
+    --color-white: #FFFFFF;
+    --color-light-gray: #F4F6F8;
     --color-gray: #6c757d;
-    --color-dark-gray: #343a40;
-    --color-text: #2c3e50;
+    --color-dark-gray: #263746;
+    --color-text: #263746;
     
     /* Cores de Feedback */
     --color-success: #28a745;
@@ -184,6 +184,9 @@ a:hover {
 .logo {
     height: 60px;
     width: auto;
+    display: block;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 .logo-text h1 {
