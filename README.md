@@ -14,7 +14,6 @@ Há duas versões no repositório, para escolher qual vai para produção:
   instituicao.html          história, missão, visão, valores e instalações
   respostas-sociais.html    resumo das respostas sociais
   creche.html, pre-escolar.html, catl.html, apoio-domiciliario.html
-  novas-instalacoes.html    obra do edifício sede e Centro de Dia
   orgaos-sociais.html
   documentos.html           documentos com visualizador e download
   contactos.html            contactos e formulário
