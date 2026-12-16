@@ -523,4 +523,3 @@ details.mais .docs { margin-top: 14px; }
 .credito img { height: 17px; width: auto; opacity: .85; transition: opacity .2s; }
 .credito:hover img { opacity: 1; }
 .rodape a.credito, .rodape a.credito:hover { color: #8ea2bd; text-decoration: none; }
-.contacto-cartao.largo { grid-column: 1 / -1; }
