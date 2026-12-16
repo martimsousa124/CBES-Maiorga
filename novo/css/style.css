@@ -187,9 +187,9 @@ p { margin: 0 0 1em; }
 }
 .numeros dl div { padding: 26px 28px; border-right: 1px solid var(--linha); }
 .numeros dl div:last-child { border-right: 0; }
-.numeros dt { font-size: .9rem; color: var(--suave); }
-.numeros dd { margin: 0; font-size: 1.9rem; font-weight: 700; color: var(--navy); letter-spacing: -.02em; line-height: 1.2; }
-.numeros dl div { display: flex; flex-direction: column-reverse; }
+.numeros dt { font-size: .9rem; color: var(--suave); line-height: 1.45; }
+.numeros dd { margin: 0; font-size: 1.9rem; font-weight: 700; color: var(--navy); letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+.numeros dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
 
 /* ---------- Secções ---------- */
 .seccao { padding: 96px 0; }
