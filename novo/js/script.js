@@ -7,12 +7,16 @@
   var fundo = document.querySelector('.menu-fundo');
   if (!botao || !painel) return;
 
-  function abrir() {
+  var fecharBotao = painel.querySelector('.menu-fechar');
+
+  // Com teclado, o foco vai para o botão de fechar; com toque ou rato,
+  // vai para o próprio painel, para não aparecer um contorno num link.
+  function abrir(comTeclado) {
     document.body.classList.add('menu-aberto');
     botao.setAttribute('aria-expanded', 'true');
     botao.setAttribute('aria-label', 'Fechar menu');
-    var primeiro = painel.querySelector('a');
-    if (primeiro) setTimeout(function () { primeiro.focus(); }, 50);
+    var alvo = comTeclado && fecharBotao ? fecharBotao : painel;
+    setTimeout(function () { alvo.focus({ preventScroll: true }); }, 50);
   }
 
   function fechar(devolverFoco) {
@@ -22,9 +26,10 @@
     if (devolverFoco) botao.focus();
   }
 
-  botao.addEventListener('click', function () {
-    if (botao.getAttribute('aria-expanded') === 'true') fechar(false); else abrir();
+  botao.addEventListener('click', function (e) {
+    if (botao.getAttribute('aria-expanded') === 'true') fechar(false); else abrir(e.detail === 0);
   });
+  if (fecharBotao) fecharBotao.addEventListener('click', function () { fechar(true); });
   if (fundo) fundo.addEventListener('click', function () { fechar(true); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && document.body.classList.contains('menu-aberto')) fechar(true);

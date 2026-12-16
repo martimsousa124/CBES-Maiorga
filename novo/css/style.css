@@ -530,3 +530,21 @@ details.mais .docs { margin-top: 14px; }
   .credito { padding: 8px 16px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; }
   .credito img { height: 15px; }
 }
+
+/* Topo do painel do menu: logótipo e botão de fechar */
+.menu-painel { padding-top: 0; }
+.menu-painel:focus { outline: none; }
+.menu-topo {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 84px; margin: 0 -4px 20px; flex: none;
+  border-bottom: 1px solid var(--linha);
+}
+.menu-logo img { height: 54px; width: auto; display: block; }
+.menu-fechar {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--linha); background: #fff; color: var(--navy); cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.menu-fechar:hover { background: var(--navy); border-color: var(--navy); color: #fff; transform: rotate(90deg); }
+.menu-fechar svg { width: 20px; height: 20px; }
+@media (max-width: 860px) { .menu-painel { padding-top: 0; } }
