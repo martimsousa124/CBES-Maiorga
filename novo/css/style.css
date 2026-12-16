@@ -522,3 +522,4 @@ details.mais .docs { margin-top: 14px; }
 .credito { display: inline-flex; align-items: center; gap: 8px; color: #8ea2bd; }
 .credito img { height: 17px; width: auto; opacity: .85; transition: opacity .2s; }
 .credito:hover img { opacity: 1; }
+.rodape a.credito, .rodape a.credito:hover { color: #8ea2bd; text-decoration: none; }
