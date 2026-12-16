@@ -1,168 +1,160 @@
-// CBES MAIORGA - JAVASCRIPT PREMIUM v2.0
-// Modern Interactivity & Accessibility
+// CBES Maiorga
 
-// Respeita preferência de movimento reduzido
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Menu
+(function () {
+  var botao = document.querySelector('.hamburguer');
+  var painel = document.getElementById('menu');
+  var fundo = document.querySelector('.menu-fundo');
+  if (!botao || !painel) return;
 
-// MENU MÓVEL
-const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-const mainNav = document.querySelector('.main-nav');
+  var fecharBotao = painel.querySelector('.menu-fechar');
 
-if (mobileMenuToggle && mainNav) {
-    mobileMenuToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isActive = mainNav.classList.toggle('active');
-        mobileMenuToggle.classList.toggle('active');
-        mobileMenuToggle.setAttribute('aria-expanded', isActive);
-    });
+  // Com teclado, o foco vai para o botão de fechar; com toque ou rato,
+  // vai para o próprio painel, para não aparecer um contorno num link.
+  function abrir(comTeclado) {
+    document.body.classList.add('menu-aberto');
+    botao.setAttribute('aria-expanded', 'true');
+    botao.setAttribute('aria-label', 'Fechar menu');
+    var alvo = comTeclado && fecharBotao ? fecharBotao : painel;
+    setTimeout(function () { alvo.focus({ preventScroll: true }); }, 50);
+  }
 
-    // Fechar menu ao clicar em um link
-    document.querySelectorAll('.main-nav a').forEach(link => {
-        link.addEventListener('click', () => {
-            mainNav.classList.remove('active');
-            mobileMenuToggle.classList.remove('active');
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        });
-    });
+  function fechar(devolverFoco) {
+    document.body.classList.remove('menu-aberto');
+    botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-label', 'Abrir menu');
+    if (devolverFoco) botao.focus();
+  }
 
-    // Fechar menu ao clicar fora
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.header')) {
-            mainNav.classList.remove('active');
-            mobileMenuToggle.classList.remove('active');
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        }
-    });
+  botao.addEventListener('click', function (e) {
+    if (botao.getAttribute('aria-expanded') === 'true') fechar(false); else abrir(e.detail === 0);
+  });
+  if (fecharBotao) fecharBotao.addEventListener('click', function () { fechar(true); });
+  if (fundo) fundo.addEventListener('click', function () { fechar(true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-aberto')) fechar(true);
+  });
+})();
 
-    // Suporte a teclado (ESC)
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            mainNav.classList.remove('active');
-            mobileMenuToggle.classList.remove('active');
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-}
+// Sombra na barra de navegação ao fazer scroll
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  function atualizar() { nav.classList.toggle('com-sombra', window.scrollY > 8); }
+  window.addEventListener('scroll', atualizar, { passive: true });
+  atualizar();
+})();
 
-// TABS PARA DOCUMENTAÇÃO
-const tabButtons = document.querySelectorAll('.tab-button');
-const docTabs = document.querySelectorAll('.docs-tab');
+// Formulário de contacto
+// Enquanto não houver serviço de envio, data-endpoint fica vazio e é mostrado um aviso.
+// Quando houver (ex.: Formspree), basta colocar o URL em data-endpoint no contactos.html.
+(function () {
+  var form = document.getElementById('form-contacto');
+  if (!form) return;
+  var aviso = document.getElementById('aviso-form');
 
-tabButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        const tabName = button.getAttribute('data-tab');
-        
-        tabButtons.forEach(btn => btn.classList.remove('active'));
-        docTabs.forEach(tab => tab.classList.remove('active'));
-        
-        button.classList.add('active');
-        const targetTab = document.getElementById(tabName);
-        if (targetTab) {
-            targetTab.classList.add('active');
-        }
-    });
+  function mostrar(texto) {
+    aviso.textContent = texto;
+    aviso.classList.add('visivel');
+  }
 
-    // Suporte a teclado
-    button.addEventListener('keydown', (e) => {
-        const index = Array.from(tabButtons).indexOf(button);
-        let nextButton;
-        
-        if (e.key === 'ArrowRight' && index < tabButtons.length - 1) {
-            nextButton = tabButtons[index + 1];
-        } else if (e.key === 'ArrowLeft' && index > 0) {
-            nextButton = tabButtons[index - 1];
-        }
-        
-        if (nextButton) {
-            nextButton.focus();
-            nextButton.click();
-            e.preventDefault();
-        }
-    });
-});
-
-// HEADER STICKY COM EFECTO VISUAL
-const header = document.querySelector('.header');
-let lastScrollY = 0;
-
-window.addEventListener('scroll', () => {
-    if (!prefersReducedMotion) {
-        const scrollY = window.scrollY;
-        
-        if (scrollY > 10) {
-            header.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
-        } else {
-            header.style.boxShadow = 'none';
-        }
-        
-        lastScrollY = scrollY;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
     }
-});
-
-// VALIDAÇÃO DE FORMULÁRIO
-const contactForm = document.querySelector('.contact-form');
-
-if (contactForm) {
-    const inputs = contactForm.querySelectorAll('input, textarea');
-    
-    inputs.forEach(input => {
-        input.addEventListener('blur', () => {
-            validateField(input);
-        });
-    });
-    
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        let isValid = true;
-        inputs.forEach(input => {
-            if (!validateField(input)) {
-                isValid = false;
-            }
-        });
-        
-        if (isValid) {
-            alert('Obrigado! Sua mensagem foi enviada com sucesso.');
-            contactForm.reset();
-        }
-    });
-}
-
-function validateField(field) {
-    const value = field.value.trim();
-    
-    if (field.type === 'email') {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(value);
+    var endpoint = form.getAttribute('data-endpoint');
+    if (!endpoint) {
+      mostrar('O formulário ainda não está ativo. Por favor contacte-nos por email (cbes.maiorga@gmail.com) ou por telefone (262 581 275).');
+      return;
     }
-    
-    return value.length > 0;
-}
+    var botao = form.querySelector('button[type="submit"]');
+    botao.disabled = true;
+    fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        form.reset();
+        mostrar('Mensagem enviada. Obrigado pelo contacto, responderemos com a maior brevidade possível.');
+      })
+      .catch(function () {
+        mostrar('Não foi possível enviar a mensagem. Tente novamente ou contacte-nos por email ou telefone.');
+      })
+      .finally(function () { botao.disabled = false; });
+  });
+})();
 
-// INTERAÇÕES COM SCROLL REVEAL
-document.addEventListener('DOMContentLoaded', () => {
-    const revealElements = document.querySelectorAll('.service-card, .about-item, .doc-item');
-    
-    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-        
-        revealElements.forEach(element => {
-            element.style.opacity = '0';
-            element.style.transform = 'translateY(10px)';
-            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(element);
-        });
-    }
+// Visualizador de documentos PDF numa janela, sem sair da página.
+// Nos navegadores sem visualizador de PDF integrado (ex.: Chrome em Android),
+// a ligação abre o documento num novo separador, como alternativa.
+(function () {
+  var ligacoes = document.querySelectorAll('[data-ver-pdf]');
+  if (!ligacoes.length || typeof HTMLDialogElement !== 'function') return;
+  if (navigator.pdfViewerEnabled === false) return;
+
+  var icones = {
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
+    abrir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+    fechar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+  };
+
+  var visor = document.createElement('dialog');
+  visor.className = 'visor';
+  visor.setAttribute('aria-labelledby', 'visor-titulo');
+  visor.innerHTML =
+    '<div class="visor-barra">' +
+      '<p class="visor-titulo" id="visor-titulo"></p>' +
+      '<div class="visor-acoes">' +
+        '<a class="visor-descarregar principal" href="#" download>' + icones.download + '<span class="texto-acao">Descarregar</span></a>' +
+        '<a class="visor-abrir" href="#" target="_blank" rel="noopener" aria-label="Abrir num novo separador">' + icones.abrir + '<span class="texto-acao">Novo separador</span></a>' +
+        '<button class="fechar" type="button" aria-label="Fechar">' + icones.fechar + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="visor-corpo"><div class="visor-carregar">A carregar documento…</div><iframe title="Documento"></iframe></div>';
+  document.body.appendChild(visor);
+
+  var titulo = visor.querySelector('.visor-titulo');
+  var iframe = visor.querySelector('iframe');
+  var descarregar = visor.querySelector('.visor-descarregar');
+  var abrirNovo = visor.querySelector('.visor-abrir');
+  var carregar = visor.querySelector('.visor-carregar');
+  var origem = null;
+
+  iframe.addEventListener('load', function () { carregar.style.display = 'none'; });
+
+  function abrir(url, nome) {
+    titulo.textContent = nome;
+    iframe.title = nome;
+    descarregar.href = url;
+    descarregar.setAttribute('download', url.split('/').pop());
+    abrirNovo.href = url;
+    carregar.style.display = '';
+    iframe.src = url + '#view=FitH&navpanes=0';
+    document.body.classList.add('sem-scroll');
+    visor.showModal();
+  }
+
+  function fechar() { visor.close(); }
+
+  visor.addEventListener('close', function () {
+    iframe.src = 'about:blank';
+    document.body.classList.remove('sem-scroll');
+    if (origem) origem.focus();
+  });
+  visor.querySelector('.fechar').addEventListener('click', fechar);
+  visor.addEventListener('click', function (e) { if (e.target === visor) fechar(); });
+
+  ligacoes.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      origem = a;
+      abrir(a.getAttribute('href'), a.getAttribute('data-titulo') || 'Documento');
+    });
+  });
+})();
+
+// Ano no rodapé
+document.querySelectorAll('.ano').forEach(function (el) {
+  el.textContent = new Date().getFullYear();
 });
-
-console.log('✓ CBES Maiorga - Frontend carregado com sucesso');
