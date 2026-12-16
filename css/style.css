@@ -517,7 +517,6 @@ a:hover {
     box-shadow: 0 4px 15px rgba(4, 86, 159, 0.3);
     position: relative;
     overflow: hidden;
-    transition: all var(--transition-base), color var(--transition-base);
 }
 
 .btn-primary::before {
@@ -532,9 +531,8 @@ a:hover {
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-    color: var(--black);
-    box-shadow: 0 8px 24px rgba(249, 216, 2, 0.3);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    box-shadow: 0 8px 24px rgba(4, 86, 159, 0.4);
     transform: translateY(-2px);
 }
 
@@ -548,7 +546,6 @@ a:hover {
     border: 2px solid var(--primary);
     position: relative;
     overflow: hidden;
-    transition: all var(--transition-base), color var(--transition-base);
 }
 
 .btn-secondary::before {
@@ -578,11 +575,10 @@ a:hover {
 }
 
 .btn-secondary:hover {
-    color: var(--white);
+    color: var(--primary);
     border-color: var(--primary);
-    background: var(--primary);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(4, 86, 159, 0.25);
+    box-shadow: 0 6px 20px rgba(4, 86, 159, 0.15);
 }
 
 .btn-secondary:hover::before {
@@ -892,7 +888,7 @@ a:hover {
     cursor: pointer;
     font-weight: var(--font-weight-medium);
     color: var(--gray-600);
-    transition: all var(--transition-base), color var(--transition-base);
+    transition: all var(--transition-base);
     white-space: nowrap;
     position: relative;
 }
@@ -904,14 +900,14 @@ a:hover {
     left: 0;
     width: 0;
     height: 3px;
-    background: var(--accent);
+    background: var(--primary);
     transition: width var(--transition-base);
 }
 
 .tab-button.active::after,
 .tab-button:hover::after {
     width: 100%;
-    background: var(--accent);
+    background: var(--primary);
 }
 
 .tab-button.active,
@@ -992,16 +988,15 @@ a:hover {
     border-radius: var(--radius-sm);
     font-size: 0.9rem;
     font-weight: var(--font-weight-semibold);
-    transition: all var(--transition-base), background var(--transition-base) color var(--transition-base);
+    transition: all var(--transition-base);
     position: relative;
     z-index: 2;
     box-shadow: 0 4px 12px rgba(4, 86, 159, 0.15);
 }
 
 .btn-download:hover {
-    background: var(--accent);
-    color: var(--black);
-    box-shadow: 0 6px 16px rgba(249, 216, 2, 0.25);
+    background: var(--primary-dark);
+    box-shadow: 0 6px 16px rgba(4, 86, 159, 0.25);
     transform: translateY(-2px);
 }
 
