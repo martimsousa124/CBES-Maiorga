@@ -251,10 +251,6 @@ a.cartao:hover .ligacao svg { transform: translateX(3px); }
 .topo-pagina { background: var(--fundo); padding: 56px 0 64px; border-bottom: 1px solid var(--linha); }
 .topo-pagina h1 { margin-bottom: .3em; }
 .topo-pagina .lead { font-size: 1.15rem; color: var(--suave); max-width: 40em; margin: 0; }
-.migalhas { font-size: .9rem; color: var(--suave); margin-bottom: 18px; }
-.migalhas a { color: var(--suave); text-decoration: none; }
-.migalhas a:hover { color: var(--azul); }
-.migalhas span[aria-hidden] { margin: 0 8px; opacity: .5; }
 
 .conteudo { padding: 72px 0 96px; }
 .texto { max-width: 720px; }
@@ -520,3 +516,9 @@ details.mais .docs { margin-top: 14px; }
   .menu-painel { display: flex; }
   .menu-fundo { display: block; }
 }
+
+/* Crédito */
+.rodape-base { align-items: center; }
+.credito { display: inline-flex; align-items: center; gap: 8px; color: #8ea2bd; }
+.credito img { height: 17px; width: auto; opacity: .85; transition: opacity .2s; }
+.credito:hover img { opacity: 1; }
